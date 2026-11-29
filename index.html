@@ -7,7 +7,7 @@
   <title>Tradutor Pet | Análise de Ração, Sachê e Alimentos para Cães e Gatos</title>
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê úmido, lata, patê ou petisco do seu pet e descubra se os ingredientes são saudáveis, se tem carne de verdade e se vale o preço.">
-  <link rel="stylesheet" href="style.css?v=20261124_v2">
+  <link rel="stylesheet" href="style.css?v=20261129_v1">
   <meta name="theme-color" content="#059669">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -43,6 +43,12 @@
       </a>
 
       <div class="header-actions">
+        <button type="button" class="header-restore-btn" id="btnOpenRestoreHeader" title="Já pagou? Restaurar Acesso VIP">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span>Já sou Assinante</span>
+        </button>
         <button type="button" class="header-referral-btn" id="btnOpenReferralHeader" title="Indique amigos e ganhe R$ 3,00 no Pix">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="20 12 20 22 4 22 4 12"></polyline>
@@ -82,7 +88,7 @@
     </section>
 
     <!-- ==========================================
-         SELETOR DE MODO: 1 ALIMENTO OU TIRA-TEIMA (COMPARAR 2)
+         SELETOR DE MODO & FERRAMENTAS DO TUTOR
          ========================================== -->
     <div class="mode-tabs-container">
       <button type="button" class="mode-tab active" id="tabModoAnalise" data-mode="single">
@@ -90,7 +96,7 @@
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
           <circle cx="12" cy="13" r="4"></circle>
         </svg>
-        Analisar 1 Alimento
+        <span>Analisar 1 Rótulo</span>
       </button>
       <button type="button" class="mode-tab" id="tabModoComparar" data-mode="compare">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -100,7 +106,21 @@
           <path d="M12 3v18"></path>
           <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
         </svg>
-        Tira-Teima (Comparar 2)
+        <span>Tira-Teima (2 Rações)</span>
+      </button>
+      <button type="button" class="mode-tab" id="tabModoCalculadora" data-mode="calc">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <line x1="8" x2="16" y1="12" y2="12"></line>
+          <line x1="12" x2="12" y1="8" y2="16"></line>
+        </svg>
+        <span>🥣 Dose Diária & Sachê</span>
+      </button>
+      <button type="button" class="mode-tab" id="tabModoPodeNaoPode" data-mode="guide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>🍎 Pode ou Não Pode?</span>
       </button>
     </div>
 
@@ -418,6 +438,164 @@
         </button>
 
       </form>
+    </section>
+
+    <!-- ==========================================
+         FERRAMENTA 1: CALCULADORA DIÁRIA & SACHÊ
+         ========================================== -->
+    <section class="daily-tool-card" id="calculatorSection" style="display:none;">
+      <div class="daily-tool-header">
+        <div class="daily-tool-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+          <span>Alimentômetro Inteligente • Padrão FEDIAF/NRC</span>
+        </div>
+        <h3>Calculadora Diária de Ração & Sachê</h3>
+        <p>Descubra a gramatura diária exata para o peso do seu pet e quanto de ração seca retirar quando der sachê para não causar sobrepeso nem sobrecarga renal.</p>
+      </div>
+
+      <div class="calc-form-container">
+        <!-- Espécie -->
+        <div class="form-group">
+          <label class="field-label">Espécie do Pet:</label>
+          <div class="calc-species-toggle">
+            <button type="button" class="calc-toggle-btn active" id="calcSpeciesCao" data-species="cao">🐕 Cachorro</button>
+            <button type="button" class="calc-toggle-btn" id="calcSpeciesGato" data-species="gato">🐈 Gato</button>
+          </div>
+        </div>
+
+        <!-- Peso Atual -->
+        <div class="form-group">
+          <label for="calcPesoInput" class="field-label">Peso Atual do Pet (em kg):</label>
+          <div class="calc-weight-row">
+            <input type="number" step="0.1" min="0.5" max="90" id="calcPesoInput" class="input-field" placeholder="Ex: 8.5" value="10">
+            <span class="unit-tag">kg</span>
+          </div>
+          <div class="quick-weights-pills" id="quickWeightsPills">
+            <button type="button" class="weight-pill" data-weight="3">3 kg</button>
+            <button type="button" class="weight-pill" data-weight="5">5 kg</button>
+            <button type="button" class="weight-pill active" data-weight="10">10 kg</button>
+            <button type="button" class="weight-pill" data-weight="18">18 kg</button>
+            <button type="button" class="weight-pill" data-weight="28">28 kg</button>
+          </div>
+        </div>
+
+        <!-- Nível de Atividade -->
+        <div class="form-group">
+          <label for="calcAtividadeSelect" class="field-label">Rotina & Nível de Atividade:</label>
+          <select id="calcAtividadeSelect" class="input-field select-field">
+            <option value="sedentario">💤 Pouco ativo / Castrado / Vive em apartamento</option>
+            <option value="moderado" selected>🐕 Moderado (1 a 2 passeios diários de 30min)</option>
+            <option value="ativo">⚡ Muito ativo / Filhote / Adora correr</option>
+          </select>
+        </div>
+
+        <!-- Tipo de Refeição -->
+        <div class="form-group">
+          <label for="calcTipoDietaSelect" class="field-label">Como você alimenta seu pet hoje?</label>
+          <select id="calcTipoDietaSelect" class="input-field select-field">
+            <option value="seca">🥣 Apenas Ração Seca</option>
+            <option value="mista" selected>🍲 Alimentação Mista (Ração Seca + 1 Sachê de 85g)</option>
+            <option value="mista2">🍲 Alimentação Mista (Ração Seca + 2 Sachês de 85g)</option>
+          </select>
+        </div>
+
+        <!-- Pacote da Ração -->
+        <div class="form-group">
+          <label for="calcPacoteKgSelect" class="field-label">Tamanho do pacote que você costuma comprar:</label>
+          <select id="calcPacoteKgSelect" class="input-field select-field">
+            <option value="1">Pacote de 1 kg</option>
+            <option value="2.5">Pacote de 2.5 kg</option>
+            <option value="7">Pacote de 7 kg</option>
+            <option value="10.1">Pacote de 10 kg</option>
+            <option value="15" selected>Pacote de 15 kg</option>
+            <option value="20">Pacote de 20 kg</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-pet-pill-cta" id="btnCalcularDose" style="width:100%; margin-top:8px;">
+          Calcular Dose Saudável Agora
+        </button>
+
+        <!-- RESULTADO DA CALCULADORA -->
+        <div class="calc-result-card" id="calcResultBox" style="display:none;">
+          <div class="calc-result-header">
+            <span class="calc-res-title">Plano Nutricional Recomendado</span>
+            <span class="calc-res-pet-badge" id="calcPetSummaryBadge">Cachorro • 10kg</span>
+          </div>
+
+          <div class="calc-metrics-grid">
+            <div class="metric-card primary">
+              <span class="m-label">Ração Seca por Dia</span>
+              <strong class="m-val" id="resGramasDia">145g</strong>
+              <span class="m-sub" id="resGramasRefeicao">72g pela manhã + 73g à noite</span>
+            </div>
+            <div class="metric-card highlight">
+              <span class="m-label">Ajuste do Sachê Úmido</span>
+              <strong class="m-val" id="resAjusteSache">1 sachê + 125g seca</strong>
+              <span class="m-sub" id="resAjusteExplicacao">Substitua 20g de ração seca para manter as calorias balanceadas</span>
+            </div>
+            <div class="metric-card">
+              <span class="m-label">Meta Hídrica Mínima</span>
+              <strong class="m-val" id="resAguaDia">550 ml</strong>
+              <span class="m-sub">Água limpa por dia (vital para saúde renal)</span>
+            </div>
+            <div class="metric-card">
+              <span class="m-label">Duração do Pacote (15kg)</span>
+              <strong class="m-val" id="resDuracaoPacote">~103 dias</strong>
+              <span class="m-sub" id="resAvisoCompra">Economia calculada no consumo correto</span>
+            </div>
+          </div>
+
+          <div class="calc-tip-box">
+            <strong>💡 Dica do Veterinário:</strong>
+            <span id="calcVetTip">Pesar a porção com balancinha de cozinha ou copo medidor evita até 80% dos casos de obesidade canina e felina causados por dosagem visual!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FERRAMENTA 2: GUIA PODE OU NÃO PODE?
+         ========================================== -->
+    <section class="daily-tool-card" id="podeNaoPodeSection" style="display:none;">
+      <div class="daily-tool-header">
+        <div class="daily-tool-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Guia Rápido de Bolso • 100% Gratuito</span>
+        </div>
+        <h3>Meu pet pode comer comida humana?</h3>
+        <p>Consulte antes de dar qualquer fruta, legume ou pedaço do seu prato. Evite intoxicações graves e saiba quais alimentos são saudáveis de verdade.</p>
+      </div>
+
+      <!-- DICA DO DIA DINÂMICA -->
+      <div class="daily-curiosity-card">
+        <div class="curiosity-icon">💡</div>
+        <div class="curiosity-content">
+          <strong id="dailyTipTitle">Dica de Nutrição de Hoje</strong>
+          <p id="dailyTipText">Esquentar o sachê úmido por apenas 5 segundos no micro-ondas libera compostos voláteis de aroma, aumentando em 4x a aceitação de pets exigentes!</p>
+        </div>
+      </div>
+
+      <!-- BUSCA EM TEMPO REAL -->
+      <div class="food-search-wrapper">
+        <div class="search-input-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="foodSearchInput" placeholder="Busque por fruta, legume ou comida (ex: banana, uva, ovo, queijo)..." autocomplete="off">
+          <button type="button" id="btnClearFoodSearch" style="display:none;" aria-label="Limpar busca">&times;</button>
+        </div>
+
+        <div class="food-filter-pills">
+          <button type="button" class="food-filter-btn active" data-filter="all">Todos (<span id="countTotalFoods">35</span>)</button>
+          <button type="button" class="food-filter-btn safe" data-filter="safe">🟢 Pode Comer</button>
+          <button type="button" class="food-filter-btn warn" data-filter="warn">🟡 Atenção / Moderado</button>
+          <button type="button" class="food-filter-btn toxic" data-filter="toxic">🔴 PROIBIDO / Tóxico</button>
+        </div>
+      </div>
+
+      <!-- GRID DE ALIMENTOS -->
+      <div class="food-cards-grid" id="foodCardsGrid">
+        <!-- Renderizado dinamicamente via JS com 35 alimentos -->
+      </div>
     </section>
 
     <!-- ==========================================
@@ -1127,6 +1305,10 @@
             <span class="pix-price-period">/mês</span>
           </div>
           <p class="pix-modal-subtitle">Acesso ilimitado a todas as análises e tira-teimas de ração</p>
+          <div class="pix-modal-restore-hint">
+            <span>Já realizou o pagamento e trocou de aparelho ou navegador?</span>
+            <button type="button" id="btnOpenRestoreFromModal">Restaurar Acesso VIP</button>
+          </div>
         </div>
 
         <!-- SELETOR DE FORMA DE PAGAMENTO -->
@@ -1385,10 +1567,44 @@
     </div>
   </div>
 
+  <!-- ==========================================
+       MODAL DE RESTAURAÇÃO DE ACESSO VIP
+       ========================================== -->
+  <div class="pix-modal-overlay" id="restoreModalOverlay" style="display:none;">
+    <div class="pix-modal-card">
+      <button type="button" class="pix-modal-close" id="btnCloseRestoreModal" aria-label="Fechar">&times;</button>
+      <div class="pix-modal-header">
+        <div class="pix-brand-tag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Recuperação de Assinatura</span>
+        </div>
+        <h3>Restaurar Meu Acesso VIP</h3>
+        <p class="pix-modal-subtitle">Se você já pagou pelo Cartão ou Pix e trocou de navegador, celular ou instalou o aplicativo, digite o código de ativação fornecido pelo suporte ou seu ID de pagamento:</p>
+      </div>
+      <div class="restore-modal-body">
+        <div class="form-group">
+          <label for="restoreCodeInput" class="field-label">Código VIP de Ativação ou ID de Pagamento:</label>
+          <input type="text" id="restoreCodeInput" class="input-field" placeholder="Ex: VIP30 ou TUTORVIP ou ID do Pix" autocomplete="off">
+        </div>
+        <button type="button" class="btn-pet-pill-cta" id="btnSubmitRestoreCode" style="width:100%; margin-top:12px;">
+          ✓ Ativar e Restaurar Acesso VIP (30 Dias)
+        </button>
+        <div id="restoreFeedbackMsg" style="display:none; margin-top:12px; padding:10px; border-radius:10px; font-size:0.85rem; text-align:center;"></div>
+        <div class="pix-checkout-support" style="margin-top:18px;">
+          <span>Não encontrou seu código? Fale direto no WhatsApp para liberação imediata:</span>
+          <a href="https://wa.me/5519995864926?text=Ol%C3%A1!+J%C3%A1+fiz+o+pagamento+no+Tradutor+Pet+mas+troquei+de+navegador%2Fcelular+e+preciso+restaurar+meu+acesso+VIP." target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.83.826 2.791.826 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.768-5.768-5.768zm3.393 8.354c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.091-.497-1.782-.732-2.924-2.548-3.013-2.666-.087-.118-.72-0.957-.72-1.825 0-.868.455-1.294.616-1.472.162-.178.353-.223.471-.223.118 0 .235.002.338.007.11.005.257-.042.401.305.148.356.505 1.23.55 1.32.045.09.074.195.015.313-.06.118-.09.192-.178.296-.089.104-.187.232-.267.312-.089.09-.182.188-.078.367.104.178.463.763.993 1.234.683.608 1.258.796 1.437.886.178.089.283.075.388-.045.105-.119.446-.519.565-.697.119-.178.238-.149.401-.089.163.06 1.036.489 1.214.578.178.089.297.134.341.208.045.074.045.431-.099.836z"/></svg>
+            <span>Suporte WhatsApp (+55 19 99586-4926)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts da Aplicação com Cache Buster -->
-  <script src="species_config.js?v=20261124_v2"></script>
-  <script src="analyzer.js?v=20261124_v2"></script>
-  <script src="app.js?v=20261124_v2"></script>
+  <script src="species_config.js?v=20261129_v1"></script>
+  <script src="analyzer.js?v=20261129_v1"></script>
+  <script src="app.js?v=20261129_v1"></script>
   <!-- ==========================================
        PWA INSTALL BANNER (oculto por padrão)
        ========================================== -->

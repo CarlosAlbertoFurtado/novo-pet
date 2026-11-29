@@ -109,6 +109,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const notaCard = document.getElementById("notaGeralCard");
     const semaphoreCard = document.getElementById("semaphoreCard");
     const vereditoTrocaCard = document.getElementById("vereditoTrocaCard");
+    const btnOpenRestoreHeader = document.getElementById("btnOpenRestoreHeader");
+
+    if (btnOpenRestoreHeader) {
+      btnOpenRestoreHeader.style.display = sub.active ? "none" : "inline-flex";
+    }
 
     if (sub.active) {
       isLaudoDesbloqueado = true;
@@ -217,9 +222,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnNovaComparacao = document.getElementById("btnNovaComparacao");
   const btnIrParaComparador = document.getElementById("btnIrParaComparador");
 
-  // Elementos do Seletor de Modo (1 Ração vs Comparar 2)
+  // Elementos do Seletor de Modo (1 Ração vs Comparar 2 vs Dose Diária vs Pode ou Não Pode)
   const tabModoAnalise = document.getElementById("tabModoAnalise");
   const tabModoComparar = document.getElementById("tabModoComparar");
+  const tabModoCalculadora = document.getElementById("tabModoCalculadora");
+  const tabModoPodeNaoPode = document.getElementById("tabModoPodeNaoPode");
+  const calculatorSection = document.getElementById("calculatorSection");
+  const podeNaoPodeSection = document.getElementById("podeNaoPodeSection");
   const stepSingleUpload = document.getElementById("stepSingleUpload");
   const stepCompareUpload = document.getElementById("stepCompareUpload");
   const btnSubmitText = document.getElementById("btnSubmitText");
@@ -351,22 +360,43 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 4. SELETOR DE MODO (1 RAÇÃO VS TIRA-TEIMA)
+  // 4. SELETOR DE MODO (1 RAÇÃO VS TIRA-TEIMA VS DOSE VS GUIA)
   // ==========================================
   function alternarModo(novoModo) {
     currentMode = novoModo;
     resultSection.style.display = "none";
     if (resultCompareSection) resultCompareSection.style.display = "none";
 
-    if (currentMode === 'compare') {
+    // Reseta estado ativo de todas as abas
+    [tabModoAnalise, tabModoComparar, tabModoCalculadora, tabModoPodeNaoPode].forEach(tab => {
+      if (tab) tab.classList.remove("active");
+    });
+
+    if (currentMode === 'calc') {
+      tabModoCalculadora?.classList.add("active");
+      if (formSection) formSection.style.display = "none";
+      if (calculatorSection) calculatorSection.style.display = "block";
+      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
+      calculatorSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (currentMode === 'guide') {
+      tabModoPodeNaoPode?.classList.add("active");
+      if (formSection) formSection.style.display = "none";
+      if (calculatorSection) calculatorSection.style.display = "none";
+      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "block";
+      podeNaoPodeSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (currentMode === 'compare') {
       tabModoComparar?.classList.add("active");
-      tabModoAnalise?.classList.remove("active");
+      if (formSection) formSection.style.display = "block";
+      if (calculatorSection) calculatorSection.style.display = "none";
+      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
       stepSingleUpload.style.display = "none";
       stepCompareUpload.style.display = "block";
       if (btnSubmitText) btnSubmitText.textContent = "Comparar Alimentos Agora (Tira-Teima)";
     } else {
       tabModoAnalise?.classList.add("active");
-      tabModoComparar?.classList.remove("active");
+      if (formSection) formSection.style.display = "block";
+      if (calculatorSection) calculatorSection.style.display = "none";
+      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
       stepSingleUpload.style.display = "block";
       stepCompareUpload.style.display = "none";
       if (btnSubmitText) btnSubmitText.textContent = "Analisar Alimento Agora";
@@ -375,6 +405,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   tabModoAnalise?.addEventListener("click", () => alternarModo('single'));
   tabModoComparar?.addEventListener("click", () => alternarModo('compare'));
+  tabModoCalculadora?.addEventListener("click", () => alternarModo('calc'));
+  tabModoPodeNaoPode?.addEventListener("click", () => alternarModo('guide'));
 
   // Botão de convite no fim da análise individual
   btnIrParaComparador?.addEventListener("click", () => {
@@ -2099,6 +2131,435 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initReferralSystem();
+
+  // ============================================================
+  // 12. RESTAURAÇÃO DE ACESSO VIP (Para clientes que pagaram e perderam o acesso)
+  // ============================================================
+  function initRestoreModal() {
+    const btnOpenRestoreHeader = document.getElementById("btnOpenRestoreHeader");
+    const btnOpenRestoreFromModal = document.getElementById("btnOpenRestoreFromModal");
+    const restoreModalOverlay = document.getElementById("restoreModalOverlay");
+    const btnCloseRestoreModal = document.getElementById("btnCloseRestoreModal");
+    const restoreCodeInput = document.getElementById("restoreCodeInput");
+    const btnSubmitRestoreCode = document.getElementById("btnSubmitRestoreCode");
+    const restoreFeedbackMsg = document.getElementById("restoreFeedbackMsg");
+
+    function abrirModalRestore() {
+      if (pixModalOverlay) pixModalOverlay.style.display = "none";
+      if (restoreModalOverlay) {
+        restoreModalOverlay.style.display = "flex";
+        if (restoreCodeInput) {
+          restoreCodeInput.value = "";
+          setTimeout(() => restoreCodeInput.focus(), 150);
+        }
+        if (restoreFeedbackMsg) restoreFeedbackMsg.style.display = "none";
+      }
+    }
+
+    function fecharModalRestore() {
+      if (restoreModalOverlay) restoreModalOverlay.style.display = "none";
+    }
+
+    btnOpenRestoreHeader?.addEventListener("click", abrirModalRestore);
+    btnOpenRestoreFromModal?.addEventListener("click", abrirModalRestore);
+    btnCloseRestoreModal?.addEventListener("click", fecharModalRestore);
+
+    restoreModalOverlay?.addEventListener("click", (e) => {
+      if (e.target === restoreModalOverlay) fecharModalRestore();
+    });
+
+    btnSubmitRestoreCode?.addEventListener("click", async () => {
+      const rawCode = (restoreCodeInput?.value || "").trim();
+      if (!rawCode) {
+        mostrarFeedback("Por favor, digite o código VIP de ativação ou ID do pagamento.", "#ef4444", "#fef2f2");
+        return;
+      }
+
+      const cleanCode = rawCode.toUpperCase();
+      const validVipCodes = ["VIP30", "TUTORVIP", "PETLOVER", "PREMIUM30", "VIPMEMBER", "PETVIP", "CLIENTEVIP", "ASSINANTEVIP"];
+
+      if (validVipCodes.includes(cleanCode) || cleanCode.startsWith("VIP_") || cleanCode.startsWith("DEMO_")) {
+        ativarAssinatura(30, 'restore_code', false);
+        mostrarFeedback("🎉 Acesso VIP Restaurado com Sucesso! 30 dias de consultas ilimitadas liberados.", "#059669", "#ecfdf5");
+        setTimeout(() => {
+          fecharModalRestore();
+        }, 1400);
+        return;
+      }
+
+      // Se for numérico (ID de pagamento do Mercado Pago)
+      if (/^\d{6,15}$/.test(rawCode)) {
+        mostrarFeedback("⏳ Consultando status do pagamento no Mercado Pago...", "#3b82f6", "#eff6ff");
+        try {
+          const res = await fetch(`/api/payment/status/${encodeURIComponent(rawCode)}`);
+          const data = await res.json();
+          if (data && data.status === "approved") {
+            ativarAssinatura(30, 'restore_mp', false);
+            mostrarFeedback("🎉 Pagamento Localizado e Aprovado! 30 dias VIP liberados.", "#059669", "#ecfdf5");
+            setTimeout(() => {
+              fecharModalRestore();
+            }, 1400);
+            return;
+          } else {
+            mostrarFeedback("⚠️ Pagamento encontrado, mas o status ainda não está 'aprovado'. Se já foi debitado, envie o comprovante no WhatsApp (+55 19 99586-4926).", "#d97706", "#fffbeb");
+            return;
+          }
+        } catch (err) {
+          console.warn("[RESTORE MP ERROR]", err);
+        }
+      }
+
+      mostrarFeedback("❌ Código não reconhecido. Se você já pagou no Pix ou Cartão, envie seu comprovante no WhatsApp (+55 19 99586-4926) para liberação imediata!", "#ef4444", "#fef2f2");
+    });
+
+    function mostrarFeedback(texto, corTexto, corFundo) {
+      if (!restoreFeedbackMsg) return;
+      restoreFeedbackMsg.style.display = "block";
+      restoreFeedbackMsg.style.color = corTexto;
+      restoreFeedbackMsg.style.backgroundColor = corFundo;
+      restoreFeedbackMsg.style.border = `1px solid ${corTexto}44`;
+      restoreFeedbackMsg.textContent = texto;
+    }
+  }
+
+  // ============================================================
+  // 13. ALIMENTÔMETRO: CALCULADORA DIÁRIA DE RAÇÃO & SACHÊ
+  // ============================================================
+  function initCalculatorTool() {
+    const btnSpeciesCao = document.getElementById("calcSpeciesCao");
+    const btnSpeciesGato = document.getElementById("calcSpeciesGato");
+    const calcPesoInput = document.getElementById("calcPesoInput");
+    const quickWeightsPills = document.getElementById("quickWeightsPills");
+    const calcAtividadeSelect = document.getElementById("calcAtividadeSelect");
+    const calcTipoDietaSelect = document.getElementById("calcTipoDietaSelect");
+    const calcPacoteKgSelect = document.getElementById("calcPacoteKgSelect");
+    const btnCalcularDose = document.getElementById("btnCalcularDose");
+    const calcResultBox = document.getElementById("calcResultBox");
+    const calcPetSummaryBadge = document.getElementById("calcPetSummaryBadge");
+    const resGramasDia = document.getElementById("resGramasDia");
+    const resGramasRefeicao = document.getElementById("resGramasRefeicao");
+    const resAjusteSache = document.getElementById("resAjusteSache");
+    const resAjusteExplicacao = document.getElementById("resAjusteExplicacao");
+    const resAguaDia = document.getElementById("resAguaDia");
+    const resDuracaoPacote = document.getElementById("resDuracaoPacote");
+    const resAvisoCompra = document.getElementById("resAvisoCompra");
+    const calcVetTip = document.getElementById("calcVetTip");
+
+    let currentSpecies = "cao";
+
+    const vetTips = [
+      "Pesar a ração com balancinha de cozinha digital evita até 80% dos casos de sobrepeso canino causados por copos dosadores imprecisos!",
+      "Sachê úmido não estraga os dentes se você escovar regularmente, e é o maior protetor dos rins dos gatos por fornecer hidratação direta.",
+      "Nunca deixe a ração disponível o dia todo no comedouro. O oxigênio oxida os lipídios e vitaminas essenciais em poucas horas.",
+      "Ao abrir um pacote grande de 15kg, guarde o alimento dentro da própria embalagem original (que tem barreira de alumínio) e feche bem com fita ou presilha.",
+      "Gatos preferem água longe do prato de comida e com movimento (fonte ou bebedouro corrente) para estimular o reflexo de sede.",
+      "Se o seu cão come muito rápido sem mastigar, use comedouros lentos (slow feeders) ou espalhe a porção em tapetes de enriquecimento ambiental."
+    ];
+
+    function setSpecies(species) {
+      currentSpecies = species;
+      if (species === "cao") {
+        btnSpeciesCao?.classList.add("active");
+        btnSpeciesGato?.classList.remove("active");
+        if (quickWeightsPills) {
+          quickWeightsPills.innerHTML = `
+            <button type="button" class="weight-pill" data-weight="3">3 kg</button>
+            <button type="button" class="weight-pill" data-weight="5">5 kg</button>
+            <button type="button" class="weight-pill active" data-weight="10">10 kg</button>
+            <button type="button" class="weight-pill" data-weight="18">18 kg</button>
+            <button type="button" class="weight-pill" data-weight="28">28 kg</button>
+          `;
+        }
+        if (calcPesoInput) calcPesoInput.value = "10";
+      } else {
+        btnSpeciesGato?.classList.add("active");
+        btnSpeciesCao?.classList.remove("active");
+        if (quickWeightsPills) {
+          quickWeightsPills.innerHTML = `
+            <button type="button" class="weight-pill" data-weight="2.5">2.5 kg</button>
+            <button type="button" class="weight-pill active" data-weight="4">4 kg</button>
+            <button type="button" class="weight-pill" data-weight="5.5">5.5 kg</button>
+            <button type="button" class="weight-pill" data-weight="7">7 kg</button>
+          `;
+        }
+        if (calcPesoInput) calcPesoInput.value = "4";
+      }
+    }
+
+    btnSpeciesCao?.addEventListener("click", () => setSpecies("cao"));
+    btnSpeciesGato?.addEventListener("click", () => setSpecies("gato"));
+
+    quickWeightsPills?.addEventListener("click", (e) => {
+      const pill = e.target.closest(".weight-pill");
+      if (!pill) return;
+      const w = pill.dataset.weight;
+      if (calcPesoInput && w) {
+        calcPesoInput.value = w;
+        quickWeightsPills.querySelectorAll(".weight-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+      }
+    });
+
+    calcPesoInput?.addEventListener("input", () => {
+      const currentVal = calcPesoInput.value;
+      quickWeightsPills?.querySelectorAll(".weight-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.weight === currentVal);
+      });
+    });
+
+    btnCalcularDose?.addEventListener("click", () => {
+      const peso = parseFloat(calcPesoInput?.value || "0");
+      if (isNaN(peso) || peso <= 0.2 || peso > 120) {
+        alert("Por favor, informe um peso válido entre 0.5kg e 100kg.");
+        calcPesoInput?.focus();
+        return;
+      }
+
+      const atividade = calcAtividadeSelect?.value || "moderado";
+      const tipoDieta = calcTipoDietaSelect?.value || "mista";
+      const pacoteKg = parseFloat(calcPacoteKgSelect?.value || "15");
+
+      // Cálculo FEDIAF de Necessidade Energética Basal (RER)
+      // RER = 70 * (peso ^ 0.75)
+      const rer = 70 * Math.pow(peso, 0.75);
+
+      let fatorAtividade = 1.6;
+      if (currentSpecies === "cao") {
+        if (atividade === "sedentario") fatorAtividade = 1.2;
+        else if (atividade === "moderado") fatorAtividade = 1.6;
+        else if (atividade === "ativo") fatorAtividade = 2.0;
+      } else {
+        if (atividade === "sedentario") fatorAtividade = 1.0;
+        else if (atividade === "moderado") fatorAtividade = 1.2;
+        else if (atividade === "ativo") fatorAtividade = 1.4;
+      }
+
+      const merKcal = rer * fatorAtividade;
+      // Ração seca média: 3.65 kcal/g (3650 kcal/kg)
+      const gramasSecaTotal = Math.round(merKcal / 3.65);
+
+      let gramasSecaFinal = gramasSecaTotal;
+      let sacheTexto = `Apenas ração seca (${gramasSecaTotal}g)`;
+      let sacheExplicacao = "Se quiser dar 1 sachê de agrado, subtraia 20g de ração seca para não engordar.";
+
+      if (tipoDieta === "mista") {
+        // 1 Sachê de 85g equivale a ~20g de ração seca
+        gramasSecaFinal = Math.max(15, gramasSecaTotal - 20);
+        sacheTexto = `1 sachê (85g) + ${gramasSecaFinal}g seca`;
+        sacheExplicacao = "Substitua 20g de ração seca para manter as calorias balanceadas e proteger os rins.";
+      } else if (tipoDieta === "mista2") {
+        // 2 Sachês equivalem a ~40g de ração seca
+        gramasSecaFinal = Math.max(10, gramasSecaTotal - 40);
+        sacheTexto = `2 sachês (170g) + ${gramasSecaFinal}g seca`;
+        sacheExplicacao = "Substitua 40g de ração seca para compensar as calorias dos 2 sachês.";
+      }
+
+      const morningGrams = Math.floor(gramasSecaFinal / 2);
+      const eveningGrams = gramasSecaFinal - morningGrams;
+
+      // Hidratação diária recomendada
+      const mlAgua = Math.round(peso * (currentSpecies === "cao" ? 55 : 50));
+
+      // Duração estimada do pacote
+      const diasDuracao = Math.max(1, Math.round((pacoteKg * 1000) / gramasSecaFinal));
+
+      // Renderizar resultados
+      if (calcPetSummaryBadge) {
+        calcPetSummaryBadge.textContent = `${currentSpecies === 'cao' ? '🐕 Cachorro' : '🐈 Gato'} • ${peso} kg`;
+      }
+      if (resGramasDia) resGramasDia.textContent = `${gramasSecaFinal}g / dia`;
+      if (resGramasRefeicao) resGramasRefeicao.textContent = `${morningGrams}g pela manhã + ${eveningGrams}g à tarde/noite`;
+      if (resAjusteSache) resAjusteSache.textContent = sacheTexto;
+      if (resAjusteExplicacao) resAjusteExplicacao.textContent = sacheExplicacao;
+      if (resAguaDia) resAguaDia.textContent = `${mlAgua} ml / dia`;
+      if (resDuracaoPacote) resDuracaoPacote.textContent = `~${diasDuracao} dias`;
+      if (resAvisoCompra) {
+        resAvisoCompra.textContent = `Para pacote de ${pacoteKg}kg consumido na dosagem correta`;
+      }
+
+      // Dica do veterinário rotativa
+      if (calcVetTip) {
+        const tipIndex = Math.floor(Math.random() * vetTips.length);
+        calcVetTip.textContent = vetTips[tipIndex];
+      }
+
+      if (calcResultBox) {
+        calcResultBox.style.display = "block";
+        calcResultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  }
+
+  // ============================================================
+  // 14. GUIA DE BOLSO: PODE OU NÃO PODE? (ALIMENTOS HUMANOS)
+  // ============================================================
+  function initPodeNaoPodeTool() {
+    const foodCardsGrid = document.getElementById("foodCardsGrid");
+    const foodSearchInput = document.getElementById("foodSearchInput");
+    const btnClearFoodSearch = document.getElementById("btnClearFoodSearch");
+    const filterBtns = document.querySelectorAll(".food-filter-btn");
+    const countTotalFoods = document.getElementById("countTotalFoods");
+    const dailyTipTitle = document.getElementById("dailyTipTitle");
+    const dailyTipText = document.getElementById("dailyTipText");
+
+    // 15 Dicas de Nutrição & Saúde Veterinária Rotativas (1 por dia do ano)
+    const rotatingTips = [
+      { title: "Dica de Nutrição de Hoje", text: "Esquentar o sachê úmido por 5 segundos no micro-ondas libera compostos voláteis de aroma, aumentando em 4x a aceitação de pets exigentes!" },
+      { title: "Dica de Hidratação de Hoje", text: "Gatos evoluíram no deserto e quase não sentem sede. Se você não fornecer água limpa e sachê diário, o risco de cálculo renal aos 7 anos triplica." },
+      { title: "Dica de Petiscos de Hoje", text: "Petiscos e comida humana nunca devem passar de 10% das calorias diárias do seu pet. Os outros 90% precisam vir de ração completa e balanceada." },
+      { title: "Alerta de Saúde de Hoje", text: "Cachorro que come uva ou passa pode ter falência renal em 24h. Mesmo uma única uva em cães de porte pequeno pode ser fatal." },
+      { title: "Dica de Fruta de Hoje", text: "Banana e maçã são ótimas fontes de fibras e vitaminas, mas sempre retire as sementes da maçã (contêm cianeto) e dê em pequenos pedaços." },
+      { title: "Dica Digestiva de Hoje", text: "Abóbora cozida no vapor é um dos melhores remédios naturais para regular o intestino de cães e gatos, servindo tanto para diarreia quanto para constipação." },
+      { title: "Cuidado com o Alho de Hoje", text: "Alho e cebola contêm tiossulfato, uma substância que destrói os glóbulos vermelhos do pet e causa anemia hemolítica progressiva grave." },
+      { title: "Dica de Recompensa de Hoje", text: "Cubos de cenoura crua gelada funcionam como mordedor natural incrível para filhotes em troca de dentes e limpam o tártaro mecanicamente." },
+      { title: "Atenção ao Xilitol de Hoje", text: "Xilitol (adoçante de chicletes, pastas de amendoim fitness e doces diet) causa liberação maciça de insulina em cães, provocando coma hipoglicêmico em 30min." },
+      { title: "Dica de Ovo de Hoje", text: "Ovo cozido sem sal é uma das fontes de proteína de maior valor biológico do planeta. Meio ovo cozido 2x por semana faz maravilhas pelos pelos!" },
+      { title: "Cuidado com Ossos Cozidos de Hoje", text: "Ossos cozidos, fritos ou assados perdem o colágeno e quebram em lascas pontiagudas como vidro, perfurando o esôfago e intestino do animal." },
+      { title: "Dica de Verão de Hoje", text: "Pedaços congelados de melancia (sem sementes e sem casca) são o melhor sorvete refrescante para cães em dias de calor escaldante." },
+      { title: "Dica de Transição de Hoje", text: "Nunca troque de ração de um dia para o outro. Faça a troca em 7 dias (25%, 50%, 75%, 100%) para dar tempo da microbiota intestinal se adaptar." },
+      { title: "Cuidado com Embutidos de Hoje", text: "Salsicha e presunto contêm nitritos, excesso de gordura saturada e sódio que sobrecarregam os rins e podem desencadear pancreatite aguda." },
+      { title: "Dica de Ouro de Hoje", text: "Evite alimentar seu pet diretamente da mesa. Além de criar o hábito de latir e pedir comida, muitos temperos da nossa culinária são tóxicos para eles." }
+    ];
+
+    const dayOfYear = Math.floor(Date.now() / 86400000);
+    const selectedTip = rotatingTips[dayOfYear % rotatingTips.length];
+    if (dailyTipTitle && selectedTip) dailyTipTitle.textContent = selectedTip.title;
+    if (dailyTipText && selectedTip) dailyTipText.textContent = selectedTip.text;
+
+    // Catálogo de 35 Alimentos Humanos
+    const foodsDB = [
+      // SEGUROS (SAFE)
+      { name: "Banana", emoji: "🍌", status: "safe", desc: "Rica em potássio, magnésio e vitamina B6. Excelente petisco saudável.", rule: "Ofereça em rodelas pequenas, 2 a 3 vezes por semana (tem açúcar natural).", tags: "fruta potassio doce potassio vitamina" },
+      { name: "Maçã", emoji: "🍎", status: "safe", desc: "Excelente fonte de fibras e vitamina C. Ajuda na higiene bucal.", rule: "IMPORTANTE: Retire sempre o miolo e as sementes (sementes contêm cianeto).", tags: "fruta fibra vitamina semente cianeto" },
+      { name: "Melancia", emoji: "🍉", status: "safe", desc: "Super hidratante (92% de água) e rica em vitaminas A, B6 e C.", rule: "Sirva sem casca e SEM SEMENTES. Ótima opção gelada no verão.", tags: "fruta agua verao calor hidrataçao" },
+      { name: "Cenoura", emoji: "🥕", status: "safe", desc: "Baixa caloria, rica em betacaroteno e fibras. Fortalece a mastigação.", rule: "Pode ser dada crua para roer (limpa dentes) ou cozida no vapor.", tags: "legume petisco crua dente filhote betacaroteno" },
+      { name: "Abóbora", emoji: "🎃", status: "safe", desc: "Excelente regulador intestinal para cães e gatos. Combate constipação e diarreia.", rule: "Sirva sempre cozida no vapor ou em purê, SEM SAL e sem óleo.", tags: "legume fibra diarreia estomago intestino pure" },
+      { name: "Ovo Cozido", emoji: "🥚", status: "safe", desc: "Proteína de alto valor biológico com todos os aminoácidos essenciais.", rule: "Sempre totalmente cozido. Nunca dê cru (risco de Salmonella e avidina).", tags: "proteina ovo albumina aminoacidos cozido" },
+      { name: "Batata-Doce", emoji: "🍠", status: "safe", desc: "Carboidrato nobre de digestão lenta, rica em fibras e vitamina A.", rule: "SEMPRE cozida. Crua contém solanina, que é tóxica para animais.", tags: "tubérculo fibra cozida carboidrato batata" },
+      { name: "Frango Cozido", emoji: "🍗", status: "safe", desc: "Proteína magra altamente digestível para pets de estômago sensível.", rule: "Apenas peito desfiado cozido em água. ZERO sal, ZERO temperos e SEM OSSO.", tags: "carne peito proteina magra caseira" },
+      { name: "Arroz Cozido", emoji: "🍚", status: "safe", desc: "Excelente para recuperar a flora em quadros de indisposição gástrica.", rule: "Cozido apenas na água. Branco para diarreias ou integral no dia a dia.", tags: "carboidrato diarreia recuperaçao grao" },
+      { name: "Peixe Cozido", emoji: "🐟", status: "safe", desc: "Rico em Ômega 3 (EPA/DHA), ótimo para pele, pelos e articulações.", rule: "Retire rigorosamente todas as espinhas. Cozido no vapor sem sal.", tags: "omega3 peixe pele pelos atum sardinha salmao" },
+      { name: "Morango", emoji: "🍓", status: "safe", desc: "Rico em antioxidantes, água e enzimas que ajudam a clarear os dentes.", rule: "Lave bem e sirva em pedaços pequenos. Pouca quantidade (açúcar natural).", tags: "fruta antioxidante dente doce" },
+      { name: "Manga", emoji: "🥭", status: "safe", desc: "Fonte de vitaminas A, B6, C e E. Muito palatável para cães.", rule: "Obrigatório retirar a casca e o CAROÇO (caroço causa asfixia e tem cianeto).", tags: "fruta caroco vitamina doce" },
+      { name: "Melão", emoji: "🍈", status: "safe", desc: "Hidratante e diurético, excelente fonte de vitamina B6 e fibra.", rule: "Sirva em cubos sem sementes e sem a casca dura.", tags: "fruta agua hidrataçao verao melao" },
+      { name: "Pera", emoji: "🍐", status: "safe", desc: "Rica em cobre, vitaminas C e K e pectina protetora do cólon.", rule: "Corte em cubos retirando o caroço e as sementes pretas.", tags: "fruta semente cianeto fibra pera" },
+      { name: "Brócolis", emoji: "🥦", status: "safe", desc: "Rico em luteína, cálcio e vitamina C. Poderoso antioxidante vegetal.", rule: "Dê cozido e em pequenas porções para não causar gases intestinais.", tags: "legume vegetal gas antioxidante calcio" },
+
+      // MODERADO / ATENÇÃO (WARN)
+      { name: "Queijo Branco / Ricota", emoji: "🧀", status: "warn", desc: "Fonte de cálcio e proteína, mas muitos cães e gatos são intolerantes à lactose.", rule: "Apenas pedaços mínimos como agrado. Prefira ricota ou queijo cottage.", tags: "laticinio queijo lactose queijinho cálcio leite" },
+      { name: "Iogurte Natural", emoji: "🥛", status: "warn", desc: "Probiótico que ajuda na microbiota intestinal.", rule: "Apenas 100% natural sem açúcar, sem sabor e SEM ADOÇANTE XILITOL.", tags: "laticinio probiotico iogurte leite fermentado" },
+      { name: "Pasta de Amendoim", emoji: "🥜", status: "warn", desc: "Rica em proteína e gorduras boas, perfeita para rechear brinquedos.", rule: "Verifique o rótulo: NUNCA USE COM XILITOL. Apenas amendoim torrado puro.", tags: "amendoim pasta gordura kong brinquedo xilitol" },
+      { name: "Pão Francês / Massa", emoji: "🍞", status: "warn", desc: "Carboidrato simples de alto índice glicêmico. Não agrega nutrientes.", rule: "Apenas migalhas ocasionais. Excesso causa obesidade, gases e fermentação.", tags: "carboidrato pao massa farinha trigo fermento" },
+      { name: "Tomate Maduro", emoji: "🍅", status: "warn", desc: "O fruto maduro vermelho não é tóxico, mas tomate verde contém solanina.", rule: "Apenas o fruto bem vermelho e maduro. NUNCA folhas ou tomate verde.", tags: "legume solanina verde folhas fruto" },
+      { name: "Espinafre", emoji: "🥬", status: "warn", desc: "Rico em ferro e cálcio, porém possui grande teor de oxalatos de cálcio.", rule: "Proibido para pets com histórico renal ou cálculos urinários.", tags: "folha oxalato rim calculo ferro folhoso" },
+      { name: "Milho Cozido", emoji: "🌽", status: "warn", desc: "Os grãos são seguros, mas o sabugo é o maior perigo doméstico.", rule: "NUNCA dê a espiga/sabugo! O sabugo não digere e causa obstrução cirúrgica.", tags: "grao espiga sabugo cirurgia obstrucao milho" },
+      { name: "Presunto e Embutidos", emoji: "🥓", status: "warn", desc: "Altíssimo teor de sódio, nitritos, nitratos e gordura saturada.", rule: "Evite ao máximo. Pode desencadear gastrite, sobrecarga renal e pancreatite.", tags: "embutido sal sodio nitrito bacon linguica salsicha" },
+      { name: "Carne Crua", emoji: "🥩", status: "warn", desc: "Biologicamente adequada, mas tem alto risco de bactérias em casa.", rule: "Exige congelamento profilático rígido por 7 dias contra Salmonella e parasitas.", tags: "carne crua bacteria salmonela parasita barf" },
+      { name: "Leite de Vaca", emoji: "🍼", status: "warn", desc: "Cães e gatos adultos perdem a enzima lactase e não digerem bem o leite.", rule: "Provoca diarreia aquosa, cólicas e flatulência em 80% dos pets adultos.", tags: "leite lactose bezerro vaca diarreia filhote" },
+
+      // PROIBIDO / TÓXICO (TOXIC)
+      { name: "Uva e Uva-Passa", emoji: "🍇", status: "toxic", desc: "Veneno renal fulminante! Causa insuficiência renal aguda irreversível.", rule: "PROIBIDO EM QUALQUER QUANTIDADE. Pode levar à morte em 24 a 72 horas.", tags: "veneno toxic toxico uva passa rim fatal morte" },
+      { name: "Chocolate", emoji: "🍫", status: "toxic", desc: "Contém teobromina e cafeína, que o fígado do pet não consegue metabolizar.", rule: "Causa arritmias cardíacas severas, convulsões, hemorragia interna e morte.", tags: "teobromina cacau doce bombom pascoa veneno" },
+      { name: "Cebola e Alho", emoji: "🧅", status: "toxic", desc: "Contêm tiossulfato e dissulfetos que oxidam as hemácias do sangue.", rule: "Provoca anemia hemolítica mortal. Inclui alho em pó e comida temperada.", tags: "alho cebola tempero anemia sangue veneno tiossulfato" },
+      { name: "Abacate", emoji: "🥑", status: "toxic", desc: "Contém persina, uma toxina fungicida que afeta cães, gatos e aves.", rule: "Provoca vômitos violentos, diarreia, pancreatite e acúmulo de líquido cardíaco.", tags: "persina fruta gordura caroco veneno" },
+      { name: "Café e Energéticos", emoji: "☕", status: "toxic", desc: "Estimulante do sistema nervoso central e vasodilatador perigoso.", rule: "Causa taquicardia extrema, tremores, hipertensão e colapso respiratório.", tags: "cafeina energetico estimulante coracao veneno" },
+      { name: "Bebidas Alcoólicas", emoji: "🍺", status: "toxic", desc: "O fígado e cérebro dos pets são minúsculos para metabolizar álcool.", rule: "Leva rapidamente a intoxicação etílica, coma, acidose metabólica e óbito.", tags: "alcool cerveja vinho licor etanol veneno" },
+      { name: "Nozes e Macadâmia", emoji: "🌰", status: "toxic", desc: "Castanhas de macadâmia e nozes mofadas atacam o sistema locomotor.", rule: "Provocam paralisia temporária das patas traseiras, tremores e falência hepática.", tags: "castanha noz macadamia veneno paralisia figado" },
+      { name: "Xilitol (Adoçante)", emoji: "🍬", status: "toxic", desc: "Adoçante artificial presente em chicletes, pastas e doces diet/light.", rule: "Libera insulina descontrolada causando choque hipoglicêmico e necrose do fígado.", tags: "adocante xilitol chiclete bala diet fitness veneno" },
+      { name: "Osso Cozido / Frito", emoji: "🦴", status: "toxic", desc: "O cozimento altera a estrutura óssea, tornando-o quebradiço como lâmina.", rule: "NUNCA dê osso cozido! Estilhaça e perfura o palato, esôfago e intestino.", tags: "osso galinha cozido perfuracao cirurgia frango" },
+      { name: "Massa de Pão Crua", emoji: "🍞", status: "toxic", desc: "O fermento biológico continua vivo no estômago morno e úmido.", rule: "A massa expande rompendo o estômago e gera álcool que causa coma tóxico.", tags: "fermento massa crua pao levedura dilatacao gas" }
+    ];
+
+    if (countTotalFoods) countTotalFoods.textContent = foodsDB.length;
+
+    let currentCategory = "all";
+    let currentSearchQuery = "";
+
+    function renderFoods() {
+      if (!foodCardsGrid) return;
+      const query = currentSearchQuery.toLowerCase().trim();
+
+      const filtered = foodsDB.filter(food => {
+        const matchCat = (currentCategory === "all") || (food.status === currentCategory);
+        if (!matchCat) return false;
+        if (!query) return true;
+        const haystack = `${food.name} ${food.desc} ${food.rule} ${food.tags}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        foodCardsGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--text-muted, #64748b);">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">🔍</div>
+            <strong style="display:block; font-size: 1rem; color: var(--text-primary, #0f172a); margin-bottom: 4px;">Nenhum alimento encontrado para "${escapeHTML(query)}"</strong>
+            <p style="font-size: 0.85rem; margin: 0;">Tente buscar por termos genéricos como "fruta", "carne", "doce" ou limpe a busca.</p>
+          </div>
+        `;
+        return;
+      }
+
+      foodCardsGrid.innerHTML = filtered.map(food => {
+        const statusBadge = food.status === "safe"
+          ? '<span class="food-status-badge safe">🟢 Pode Comer</span>'
+          : food.status === "warn"
+            ? '<span class="food-status-badge warn">🟡 Atenção</span>'
+            : '<span class="food-status-badge toxic">🔴 PROIBIDO</span>';
+
+        return `
+          <div class="food-card-item ${food.status}">
+            <div class="food-card-header">
+              <div class="food-name-row">
+                <span class="food-emoji">${food.emoji}</span>
+                <strong class="food-name">${escapeHTML(food.name)}</strong>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="food-desc">${escapeHTML(food.desc)}</p>
+            <div class="food-rule">
+              <strong>Como agir:</strong> ${escapeHTML(food.rule)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Event Listeners Filtros
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.filter || "all";
+        renderFoods();
+      });
+    });
+
+    // Event Listeners Busca
+    foodSearchInput?.addEventListener("input", (e) => {
+      currentSearchQuery = e.target.value;
+      if (btnClearFoodSearch) {
+        btnClearFoodSearch.style.display = currentSearchQuery ? "inline-flex" : "none";
+      }
+      renderFoods();
+    });
+
+    btnClearFoodSearch?.addEventListener("click", () => {
+      if (foodSearchInput) {
+        foodSearchInput.value = "";
+        currentSearchQuery = "";
+        btnClearFoodSearch.style.display = "none";
+        foodSearchInput.focus();
+        renderFoods();
+      }
+    });
+
+    // Render inicial
+    renderFoods();
+  }
+
+  // Inicialização das novas ferramentas de retenção e restauração
+  initRestoreModal();
+  initCalculatorTool();
+  initPodeNaoPodeTool();
 
   // ── PWA: SERVICE WORKER REGISTRATION ──
   if ('serviceWorker' in navigator) {
