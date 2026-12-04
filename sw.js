@@ -6,14 +6,14 @@
 //   - Cache inteligente de assets estáticos (App Shell)
 // ============================================================
 
-const CACHE_NAME = 'tradutor-pet-pwa-v20261129_v1';
+const CACHE_NAME = 'tradutor-pet-pwa-v20261204_v1';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=20261129_v1',
-  '/app.js?v=20261129_v1',
-  '/analyzer.js?v=20261129_v1',
-  '/species_config.js?v=20261129_v1',
+  '/style.css?v=20261204_v1',
+  '/app.js?v=20261204_v1',
+  '/analyzer.js?v=20261204_v1',
+  '/species_config.js?v=20261204_v1',
   '/hero-banner.jpg',
   '/manifest.webmanifest',
   '/icon-192.png',

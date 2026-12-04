@@ -2561,6 +2561,18 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalculatorTool();
   initPodeNaoPodeTool();
 
+  // Atalhos dos cards da Landing Page direto para as abas
+  document.querySelectorAll("[data-jump-mode]").forEach((cardBtn) => {
+    cardBtn.addEventListener("click", () => {
+      const targetMode = cardBtn.dataset.jumpMode;
+      if (targetMode) {
+        alternarModo(targetMode);
+        const anchor = document.getElementById("ferramentasApp");
+        anchor?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
   // ── PWA: SERVICE WORKER REGISTRATION ──
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js')
