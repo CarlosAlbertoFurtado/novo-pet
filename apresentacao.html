@@ -4,23 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Tradutor Pet (Beta) | Entenda o que vai no pote do seu cachorro ou gato</title>
+  <title>Tradutor Pet (Beta) | Seu pet não lê o rótulo. A gente lê por ele.</title>
   <meta name="description"
-    content="Conheça o Tradutor Pet: leia rótulos de rações e sachês sem complicação, compare marcas, calcule a dose diária e veja o que seu pet pode comer. Versão Beta em evolução contínua.">
-  <meta name="theme-color" content="#059669">
-  <link rel="stylesheet" href="style.css?v=20261204_v2">
+    content="Descubra o que realmente vai no pote do seu cachorro ou gato. Raio-X de rótulos, comparador de marcas, dose diária e guia de alimentos humanos.">
+  <meta name="theme-color" content="#09110e">
+  <link rel="stylesheet" href="landing.css?v=20261204_v3">
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23059669%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2310b981%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
 </head>
 
-<body class="lp-standalone-body">
+<body class="lp-page">
 
-  <!-- HEADER LIMPO DA LANDING PAGE -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/apresentacao" class="logo">
-        <div class="logo-badge">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+  <!-- NAVBAR -->
+  <header class="lp-nav">
+    <div class="lp-wrap lp-nav-inner">
+      <a href="/apresentacao" class="lp-brand">
+        <div class="lp-brand-mark">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="14" r="4"></circle>
             <circle cx="6.5" cy="9.5" r="2.5"></circle>
@@ -29,242 +29,291 @@
             <circle cx="15" cy="5.5" r="2"></circle>
           </svg>
         </div>
-        <div class="logo-text">
-          <h1>Tradutor Pet</h1>
-          <span>Versão Beta • Cães &amp; Gatos</span>
-        </div>
+        <span class="lp-brand-name">
+          Tradutor Pet
+          <span class="lp-beta-tag">Beta</span>
+        </span>
       </a>
 
-      <div class="header-actions">
-        <a href="#o-que-faz" class="header-restore-btn" style="text-decoration:none;">
-          <span>Funcionalidades</span>
+      <nav class="lp-nav-links">
+        <a href="#funcionalidades" class="lp-nav-link">O que faz</a>
+        <a href="#versao-beta" class="lp-nav-link">Versão Beta</a>
+        <a href="/#ferramentasApp" class="lp-nav-cta">
+          <span>Abrir App</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <a href="#versao-beta" class="header-restore-btn" style="text-decoration:none;">
-          <span>Sobre o Beta</span>
-        </a>
-        <a href="/#ferramentasApp" class="header-cta-link">Abrir o Sistema</a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
+  <!-- HERO DE IMPACTO -->
+  <section class="lp-hero-stage">
+    <div class="lp-wrap lp-hero-layout">
 
-    <!-- HERO DE APRESENTAÇÃO -->
-    <section class="lp-hero">
-      <div class="lp-hero-grid">
-        <div class="lp-hero-copy">
-          <div class="lp-beta-badge">
-            <span class="lp-beta-dot"></span>
-            <span>Versão Beta Aberta • Projeto em evolução</span>
-          </div>
-
-          <h2 class="lp-hero-title">
-            A gente traduz o rótulo da ração para você <span class="lp-highlight">escolher sem dúvida.</span>
-          </h2>
-
-          <p class="lp-hero-intro">
-            Na frente do pacote quase toda ração parece "premium", mas atrás vem uma lista gigante de nomes difíceis. O <strong>Tradutor Pet</strong> nasceu para ajudar tutores comuns a entender o que realmente vai no pote do cachorro ou do gato — seja ração seca, sachê, lata ou petisco.
-          </p>
-
-          <p class="lp-hero-beta-note">
-            <strong>Sobre esta fase Beta:</strong> o site ainda está em desenvolvimento ativo. As ferramentas principais já estão no ar para você usar no celular, mas ainda vamos melhorar bastante coisa e adicionar várias funções novas nas próximas semanas.
-          </p>
-
-          <div class="lp-hero-actions">
-            <a href="/#ferramentasApp" class="lp-btn-primary">
-              <span>Usar o Tradutor Agora</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#o-que-faz" class="lp-btn-secondary">
-              Conhecer as funções
-            </a>
-          </div>
-
-          <div class="lp-hero-trust">
-            <span>✓ Funciona direto no navegador</span>
-            <span>•</span>
-            <span>✓ Para cães e gatos</span>
-            <span>•</span>
-            <span>✓ Calculadora e Guia gratuitos</span>
-          </div>
+      <div>
+        <div class="lp-status-pill">
+          <span class="lp-pulse-dot"></span>
+          <span>Versão Beta Aberta • Novas funções toda semana</span>
         </div>
 
-        <div class="lp-hero-visual">
-          <div class="lp-photo-frame">
-            <img src="hero-banner.jpg" alt="Tutor cuidando da alimentação do pet" class="lp-hero-img" loading="eager">
-            <div class="lp-photo-caption-card">
-              <div class="lp-caption-icon">🐾</div>
-              <div>
-                <strong>Menos achismo, mais cuidado no dia a dia</strong>
-                <span>Tire foto na gôndola do pet shop, compare marcas ou tire uma dúvida rápida na cozinha.</span>
-              </div>
+        <h1 class="lp-display-title">
+          Seu pet não lê o rótulo. <span class="lp-accent">A gente lê por ele.</span>
+        </h1>
+
+        <p class="lp-hero-lead">
+          Na frente do pacote quase toda ração parece perfeita. Tire uma foto dos ingredientes e veja em segundos o que é <strong>carne de verdade</strong>, o que é marketing e se vale o preço — no celular, sem enrolação.
+        </p>
+
+        <div class="lp-cta-row">
+          <a href="/#ferramentasApp" class="lp-cta-main">
+            <span>Testar no Rótulo Agora</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#funcionalidades" class="lp-cta-ghost">
+            Ver por dentro
+          </a>
+        </div>
+
+        <div class="lp-micro-proof">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+            Cães &amp; Gatos
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+            Ração, Sachê &amp; Petisco
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+            Direto no navegador
+          </span>
+        </div>
+      </div>
+
+      <!-- VISUAL ANIMADO COM SCANNER AO VIVO -->
+      <div class="lp-scanner-stage">
+        <div class="lp-device-card">
+          <div class="lp-scan-laser"></div>
+          <img src="hero-banner.jpg" alt="Tutor analisando o alimento do pet" class="lp-device-photo" loading="eager">
+
+          <div class="lp-floating-score">
+            <div class="lp-score-ring"></div>
+            <div class="lp-score-meta">
+              <strong>Leitura do Rótulo</strong>
+              <span>Análise em segundos</span>
+            </div>
+          </div>
+
+          <div class="lp-xray-overlay">
+            <div class="lp-xray-row">
+              <span>Carne de Frango &amp; Vísceras</span>
+              <span class="lp-chip ok">Proteína Real</span>
+            </div>
+            <div class="lp-xray-row">
+              <span>Conservante BHA / BHT</span>
+              <span class="lp-chip warn">Atenção</span>
+            </div>
+            <div class="lp-xray-row">
+              <span>Corante Caramelo IV</span>
+              <span class="lp-chip bad">Desnecessário</span>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- SITUAÇÕES REAIS DO DIA A DIA -->
-    <section class="lp-moments-section">
-      <div class="lp-moments-grid">
-        <div class="lp-moment-item">
-          <span class="lp-moment-num">01</span>
-          <h4>Na frente da prateleira</h4>
-          <p>Você bate o olho em dois pacotes parecidos com preços diferentes e não sabe qual tem mais carne de verdade e menos enchimento.</p>
+    </div>
+  </section>
+
+  <!-- FAIXA MARQUEE -->
+  <div class="lp-marquee-bar" aria-hidden="true">
+    <div class="lp-marquee-track">
+      <span>RAÇÕES SECAS</span><span>•</span>
+      <span>SACHÊS &amp; LATAS</span><span>•</span>
+      <span>PETISCOS</span><span>•</span>
+      <span>TIRA-TEIMA ENTRE 2 MARCAS</span><span>•</span>
+      <span>DOSE DIÁRIA EXATA</span><span>•</span>
+      <span>GUIA DE 35 ALIMENTOS HUMANOS</span><span>•</span>
+      <span>VERSÃO BETA ABERTA</span><span>•</span>
+      <span>RAÇÕES SECAS</span><span>•</span>
+      <span>SACHÊS &amp; LATAS</span><span>•</span>
+      <span>PETISCOS</span><span>•</span>
+      <span>TIRA-TEIMA ENTRE 2 MARCAS</span><span>•</span>
+      <span>DOSE DIÁRIA EXATA</span><span>•</span>
+      <span>GUIA DE 35 ALIMENTOS HUMANOS</span><span>•</span>
+      <span>VERSÃO BETA ABERTA</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- BENTO GRID DAS FUNCIONALIDADES -->
+  <section class="lp-showcase-band" id="funcionalidades">
+    <div class="lp-wrap">
+      <div class="lp-band-head reveal">
+        <div>
+          <span class="lp-kicker">Na prática</span>
+          <h2>Quatro jeitos de parar de comprar no escuro.</h2>
         </div>
-        <div class="lp-moment-item">
-          <span class="lp-moment-num">02</span>
-          <h4>Na hora de servir o pote</h4>
-          <p>Deu um sachê de agrado hoje e ficou na dúvida de quanto diminuir da ração seca para seu pet não ganhar peso demais.</p>
-        </div>
-        <div class="lp-moment-item">
-          <span class="lp-moment-num">03</span>
-          <h4>Na cozinha, antes de dar um pedaço</h4>
-          <p>Ele pediu um pedacinho de fruta ou comida sua e você quer ter certeza em segundos se faz bem ou se pode intoxicar.</p>
-        </div>
+        <p>Toque em qualquer card para abrir a ferramenta direto no seu celular.</p>
       </div>
-    </section>
 
-    <!-- FUNCIONALIDADES EXPLICADAS DE FORMA HUMANA -->
-    <section class="lp-features-section" id="o-que-faz">
-      <div class="lp-section-head">
-        <span class="lp-section-kicker">Funcionalidades já disponíveis</span>
-        <h3>O que você encontra dentro do Tradutor Pet</h3>
-        <p>Clique em qualquer ferramenta abaixo para abrir direto no sistema:</p>
-      </div>
-
-      <div class="lp-bento-grid">
-        <a href="/?modo=single#ferramentasApp" class="lp-feature-card lp-feature-featured" style="text-decoration:none;">
-          <div class="lp-feature-top">
-            <span class="lp-feature-icon-box emerald">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-            </span>
-            <span class="lp-feature-tag">Função Principal</span>
+      <div class="lp-bento">
+        <a href="/?modo=single#ferramentasApp" class="lp-card lp-card-hero reveal">
+          <div>
+            <div class="lp-card-top">
+              <div class="lp-icon-pill green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </div>
+              <span class="lp-badge-soft">Principal</span>
+            </div>
+            <h3 style="margin-top:16px;">Raio-X do Rótulo</h3>
+            <p>Fotografe a embalagem na prateleira do pet shop. Traduzimos a composição em português claro, apontando proteína real, corantes, excesso de sódio e custo-benefício.</p>
           </div>
-          <h4>Raio-X do Rótulo pela Foto</h4>
-          <p>Fotografe a lista de ingredientes e os níveis de garantia de qualquer ração, sachê ou petisco. O sistema traduz o que está escrito, aponta corantes e conservantes controversos (como BHA/BHT) e avalia se o custo-benefício faz sentido.</p>
-          <span class="lp-feature-link">Testar análise de rótulo <span>→</span></span>
+          <div class="lp-mini-tags">
+            <span>Proteína real</span>
+            <span>BHA / BHT</span>
+            <span>Corantes</span>
+            <span>Vale o preço?</span>
+          </div>
+          <span class="lp-card-go">
+            Analisar um rótulo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
         </a>
 
-        <a href="/?modo=compare#ferramentasApp" class="lp-feature-card" style="text-decoration:none;">
-          <div class="lp-feature-top">
-            <span class="lp-feature-icon-box blue">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>
-            </span>
-            <span class="lp-feature-tag">Tira-Teima</span>
+        <a href="/?modo=compare#ferramentasApp" class="lp-card lp-card-tall reveal reveal-delay-1">
+          <div>
+            <div class="lp-card-top">
+              <div class="lp-icon-pill blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path></svg>
+              </div>
+              <span class="lp-badge-soft">Tira-Teima</span>
+            </div>
+            <h3 style="margin-top:16px;">Comparador 2 Marcas</h3>
+            <p>Na dúvida antes de trocar a ração? Coloque as duas lado a lado e leve ainda o roteiro de transição em 7 dias sem dor de barriga.</p>
           </div>
-          <h4>Comparador Lado a Lado</h4>
-          <p>Está pensando em trocar a ração atual por outra marca? Envie a foto das duas embalagens para ver qual entrega melhor proteína, menos excessos e ainda receber o passo a passo de 7 dias para fazer a troca sem causar dor de barriga.</p>
-          <span class="lp-feature-link">Comparar 2 rações <span>→</span></span>
+          <span class="lp-card-go">
+            Comparar agora
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
         </a>
 
-        <a href="/?modo=calc#ferramentasApp" class="lp-feature-card" style="text-decoration:none;">
-          <div class="lp-feature-top">
-            <span class="lp-feature-icon-box amber">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="18" height="18" x="3" y="3" rx="2"></rect><line x1="8" x2="16" y1="12" y2="12"></line><line x1="12" x2="12" y1="8" y2="16"></line></svg>
-            </span>
-            <span class="lp-feature-tag">Uso Diário Gratuito</span>
+        <a href="/?modo=calc#ferramentasApp" class="lp-card reveal reveal-delay-1">
+          <div>
+            <div class="lp-card-top">
+              <div class="lp-icon-pill amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><line x1="8" x2="16" y1="12" y2="12"></line><line x1="12" x2="12" y1="8" y2="16"></line></svg>
+              </div>
+              <span class="lp-badge-soft">Gratuito</span>
+            </div>
+            <h3 style="margin-top:16px;">Dose Diária &amp; Sachê</h3>
+            <p>Gramatura exata pro peso do seu cão ou gato — e quanto tirar da ração seca quando der sachê, sem engordar nem errar na água.</p>
           </div>
-          <h4>Calculadora de Dose &amp; Sachê</h4>
-          <p>Informe se é cão ou gato, o peso e a rotina dele. Calculamos a gramatura diária recomendada, a meta mínima de água, quantos dias o pacote costuma durar e quanto de ração seca descontar quando você der sachê.</p>
-          <span class="lp-feature-link">Abrir calculadora <span>→</span></span>
+          <span class="lp-card-go">
+            Calcular porção
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
         </a>
 
-        <a href="/?modo=guide#ferramentasApp" class="lp-feature-card" style="text-decoration:none;">
-          <div class="lp-feature-top">
-            <span class="lp-feature-icon-box coral">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </span>
-            <span class="lp-feature-tag">Consulta Rápida</span>
+        <a href="/?modo=guide#ferramentasApp" class="lp-card reveal reveal-delay-2">
+          <div>
+            <div class="lp-card-top">
+              <div class="lp-icon-pill red">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <span class="lp-badge-soft">Guia Rápido</span>
+            </div>
+            <h3 style="margin-top:16px;">Pode ou Não Pode?</h3>
+            <p>Busca instantânea com 35 alimentos humanos: o que é seguro dar de agrado, o que pede cuidado e o que é perigoso de verdade.</p>
           </div>
-          <h4>Guia "Pode ou Não Pode?"</h4>
-          <p>Uma lista direta com 35 alimentos do nosso dia a dia — separados entre liberados, atenção e proibidos/tóxicos (como uva, cebola, chocolate e xilitol), com busca instantânea e dica veterinária diferente todos os dias.</p>
-          <span class="lp-feature-link">Consultar alimentos <span>→</span></span>
+          <span class="lp-card-go">
+            Consultar alimentos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
         </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- TRANSPARÊNCIA BETA & O QUE VEM POR AÍ -->
-    <section class="lp-beta-roadmap" id="versao-beta">
-      <div class="lp-beta-card">
-        <div class="lp-beta-left">
-          <span class="lp-beta-kicker">Versão Beta • Construindo junto com você</span>
-          <h3>Este é só o começo do Tradutor Pet.</h3>
-          <p>
-            Queremos ser bem sinceros com quem chega agora: o projeto está em <strong>versão Beta</strong>. Tudo que já está listado acima funciona no seu celular, mas ainda estamos ajustando detalhes, refinando os critérios das análises e ouvindo os tutores para saber o que realmente faz falta no dia a dia.
-          </p>
-          <p>
-            Muitas outras funções já estão nos nossos planos e vão entrar aos poucos — sem precisar instalar nada complicado.
-          </p>
-          <p class="lp-beta-feedback-line">
-            Tem alguma ideia ou encontrou algo que dá para melhorar?
-            <a href="https://wa.me/5519995864926?text=Ol%C3%A1%21+Vi+a+apresenta%C3%A7%C3%A3o+da+vers%C3%A3o+Beta+do+Tradutor+Pet+e+gostaria+de+dar+uma+sugest%C3%A3o%3A" target="_blank" rel="noopener noreferrer">
-              Fale direto no WhatsApp →
-            </a>
-          </p>
+  <!-- VERSÃO BETA & PRÓXIMAS ATUALIZAÇÕES -->
+  <section class="lp-beta-band" id="versao-beta">
+    <div class="lp-wrap lp-beta-grid">
+      <div class="reveal">
+        <span class="lp-beta-badge-dark">Versão Beta • Em construção</span>
+        <h2>Isso aqui é só o começo.</h2>
+        <p>
+          O Tradutor Pet está no ar em <strong>versão Beta</strong>: tudo o que você viu acima já funciona hoje no seu celular, mas o projeto está em evolução constante. Toda semana ajustamos detalhes e preparamos novas ferramentas ouvindo quem realmente cuida de pet.
+        </p>
+        <a href="https://wa.me/5519995864926?text=Ol%C3%A1%21+Vi+a+p%C3%A1gina+do+Tradutor+Pet+Beta+e+quero+enviar+uma+sugest%C3%A3o%3A"
+           target="_blank" rel="noopener noreferrer" class="lp-whats-link">
+          Tem alguma sugestão de função? Manda no WhatsApp →
+        </a>
+      </div>
+
+      <div class="lp-roadmap-grid reveal reveal-delay-1">
+        <div class="lp-road-tile">
+          <span class="lp-road-state">Em breve</span>
+          <strong>Perfil do seu pet</strong>
+          <span class="lp-road-desc">Peso, idade e restrições salvos para leituras sob medida.</span>
         </div>
-
-        <div class="lp-beta-right">
-          <div class="lp-roadmap-title">O que ainda vamos adicionar e melhorar:</div>
-          <ul class="lp-roadmap-list">
-            <li>
-              <span class="lp-roadmap-dot"></span>
-              <span><strong>Perfil salvo do seu pet:</strong> guardar peso, idade, porte e sensibilidades para não precisar preencher toda vez</span>
-            </li>
-            <li>
-              <span class="lp-roadmap-dot"></span>
-              <span><strong>Histórico das análises:</strong> consultar depois todas as rações e sachês que você já fotografou</span>
-            </li>
-            <li>
-              <span class="lp-roadmap-dot"></span>
-              <span><strong>Avisos de troca de fórmula:</strong> detectar quando uma marca mudar ingredientes sem avisar na frente do pacote</span>
-            </li>
-            <li>
-              <span class="lp-roadmap-dot"></span>
-              <span><strong>Mais guias práticos:</strong> recomendações pensadas para filhotes, castrados, sênior e pets com estômago sensível</span>
-            </li>
-          </ul>
+        <div class="lp-road-tile">
+          <span class="lp-road-state">Em breve</span>
+          <strong>Histórico de rótulos</strong>
+          <span class="lp-road-desc">Guarde todas as rações que você já testou no celular.</span>
+        </div>
+        <div class="lp-road-tile">
+          <span class="lp-road-state">Planejado</span>
+          <strong>Mudança de fórmula</strong>
+          <span class="lp-road-desc">Acompanhe quando uma marca alterar ingredientes sem avisar.</span>
+        </div>
+        <div class="lp-road-tile">
+          <span class="lp-road-state">Planejado</span>
+          <strong>Guias por fase</strong>
+          <span class="lp-road-desc">Filhotes, castrados, idosos e estômago sensível.</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CTA FINAL -->
-    <section class="lp-final-cta">
-      <div class="lp-final-cta-box">
-        <h3>Quer testar agora com a ração que está aí na sua casa?</h3>
-        <p>Leva menos de um minuto. Você já pode fazer uma leitura gratuita ou usar a calculadora e o guia de alimentos.</p>
-        <a href="/#ferramentasApp" class="lp-btn-primary">
+  <!-- CTA DE FECHAMENTO -->
+  <section class="lp-closing-band">
+    <div class="lp-wrap">
+      <div class="lp-closing-card reveal">
+        <h2>Da próxima vez no pet shop, não compre no escuro.</h2>
+        <p>Leva menos de um minuto. Abra agora no navegador e teste com o pacote que você tem em casa.</p>
+        <a href="/#ferramentasApp" class="lp-closing-btn">
           <span>Entrar no Tradutor Pet</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <div class="footer-logo-line">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="14" r="4"></circle>
-              <circle cx="6.5" cy="9.5" r="2.5"></circle>
-              <circle cx="17.5" cy="9.5" r="2.5"></circle>
-              <circle cx="9" cy="5.5" r="2"></circle>
-              <circle cx="15" cy="5.5" r="2"></circle>
-            </svg>
-            <h3>Tradutor Pet (Beta)</h3>
-          </div>
-          <p>Guia educativo independente para apoiar tutores na escolha consciente de alimentos para cães e gatos.</p>
-        </div>
-      </div>
-      <div class="footer-copy">
-        <p>&copy; 2026 Tradutor Pet. Conteúdo educativo fundamentado nas normas públicas de rotulagem do MAPA (IN nº 30/2009) e no Código de Defesa do Consumidor. Não substitui consulta ou prescrição médico-veterinária.</p>
-      </div>
+  <!-- RODAPÉ -->
+  <footer class="lp-footer">
+    <div class="lp-wrap lp-footer-inner">
+      <span>&copy; 2026 Tradutor Pet (Beta) — Guia independente para tutores de cães e gatos.</span>
+      <span>Conteúdo educativo (MAPA IN nº 30/2009). Não substitui consulta veterinária.</span>
     </div>
   </footer>
 
-</body>
+  <!-- ANIMAÇÕES LEVES DE SCROLL REVEAL -->
+  <script>
+    (function () {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    })();
+  </script>
 
+</body>
 </html>
