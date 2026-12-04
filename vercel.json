@@ -29,6 +29,14 @@
   ],
   "rewrites": [
     {
+      "source": "/apresentacao",
+      "destination": "/apresentacao.html"
+    },
+    {
+      "source": "/bem-vindo",
+      "destination": "/apresentacao.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index.js"
     }

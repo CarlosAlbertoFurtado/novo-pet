@@ -6,14 +6,15 @@
 //   - Cache inteligente de assets estáticos (App Shell)
 // ============================================================
 
-const CACHE_NAME = 'tradutor-pet-pwa-v20261204_v1';
+const CACHE_NAME = 'tradutor-pet-pwa-v20261204_v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=20261204_v1',
-  '/app.js?v=20261204_v1',
-  '/analyzer.js?v=20261204_v1',
-  '/species_config.js?v=20261204_v1',
+  '/apresentacao.html',
+  '/style.css?v=20261204_v2',
+  '/app.js?v=20261204_v2',
+  '/analyzer.js?v=20261204_v2',
+  '/species_config.js?v=20261204_v2',
   '/hero-banner.jpg',
   '/manifest.webmanifest',
   '/icon-192.png',
@@ -56,6 +57,22 @@ self.addEventListener('fetch', (event) => {
 
   // Requisições para backend ou chamadas de pagamento/análise nunca ficam presas em cache
   if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) {
+    return;
+  }
+
+  // Navegação e páginas HTML: sempre Network-First para evitar versão antiga presa em cache
+  if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
     return;
   }
 

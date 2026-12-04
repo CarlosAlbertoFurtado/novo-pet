@@ -2573,6 +2573,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Suporte a deep-link via URL (?modo=single|compare|calc|guide)
+  const initialModo = new URLSearchParams(window.location.search).get("modo");
+  if (initialModo && ["single", "compare", "calc", "guide"].includes(initialModo)) {
+    alternarModo(initialModo);
+  }
+
   // ── PWA: SERVICE WORKER REGISTRATION ──
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js')
