@@ -537,6 +537,17 @@ body.ed-intro-lock {
   }
 }
 
+.ed-hero-story,
+.ed-beta-callout,
+.ed-demo-copy p,
+.ed-row-desc,
+.ed-beta-layout p,
+.ed-faq-item p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+}
+
 .ed-hero-story {
   font-size: 1.06rem;
   line-height: 1.65;
