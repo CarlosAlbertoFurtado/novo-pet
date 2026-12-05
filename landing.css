@@ -497,13 +497,16 @@ body.ed-intro-lock {
   padding: 5px 12px;
   border-radius: 6px;
   margin-bottom: 14px;
-  min-height: 30px;
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  height: 32px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: opacity 0.28s ease;
 }
 
 .ed-cycling-line.is-switching {
   opacity: 0;
-  transform: translateY(-4px);
 }
 
 .ed-emotional-hook {
@@ -732,6 +735,10 @@ body.ed-intro-lock {
 .ed-scan-body {
   padding: 16px 18px 18px;
   position: relative;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .ed-scan-loading-view {
@@ -1464,6 +1471,7 @@ body.ed-intro-lock {
 
   .ed-scan-body {
     padding: 12px;
+    min-height: 250px;
   }
 
   .ed-res-row {
