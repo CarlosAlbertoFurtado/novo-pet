@@ -7,7 +7,7 @@
   <title>Tradutor Pet | Análise de Ração, Sachê e Alimentos para Cães e Gatos</title>
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê úmido, lata, patê ou petisco do seu pet e descubra se os ingredientes são saudáveis, se tem carne de verdade e se vale o preço.">
-  <link rel="stylesheet" href="style.css?v=20261205_v1">
+  <link rel="stylesheet" href="style.css?v=20261205_v10">
   <meta name="theme-color" content="#059669">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -116,12 +116,6 @@
           <line x1="12" x2="12" y1="8" y2="16"></line>
         </svg>
         <span>🥣 Dose Diária & Sachê</span>
-      </button>
-      <button type="button" class="mode-tab" id="tabModoPodeNaoPode" data-mode="guide">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        <span>🍎 Pode ou Não Pode?</span>
       </button>
     </div>
 
@@ -552,50 +546,6 @@
             <span id="calcVetTip">Pesar a porção com balancinha de cozinha ou copo medidor evita até 80% dos casos de obesidade canina e felina causados por dosagem visual!</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         FERRAMENTA 2: GUIA PODE OU NÃO PODE?
-         ========================================== -->
-    <section class="daily-tool-card" id="podeNaoPodeSection" style="display:none;">
-      <div class="daily-tool-header">
-        <div class="daily-tool-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Guia Rápido de Bolso • 100% Gratuito</span>
-        </div>
-        <h3>Meu pet pode comer comida humana?</h3>
-        <p>Consulte antes de dar qualquer fruta, legume ou pedaço do seu prato. Evite intoxicações graves e saiba quais alimentos são saudáveis de verdade.</p>
-      </div>
-
-      <!-- DICA DO DIA DINÂMICA -->
-      <div class="daily-curiosity-card">
-        <div class="curiosity-icon">💡</div>
-        <div class="curiosity-content">
-          <strong id="dailyTipTitle">Dica de Nutrição de Hoje</strong>
-          <p id="dailyTipText">Esquentar o sachê úmido por apenas 5 segundos no micro-ondas libera compostos voláteis de aroma, aumentando em 4x a aceitação de pets exigentes!</p>
-        </div>
-      </div>
-
-      <!-- BUSCA EM TEMPO REAL -->
-      <div class="food-search-wrapper">
-        <div class="search-input-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="foodSearchInput" placeholder="Busque por fruta, legume ou comida (ex: banana, uva, ovo, queijo)..." autocomplete="off">
-          <button type="button" id="btnClearFoodSearch" style="display:none;" aria-label="Limpar busca">&times;</button>
-        </div>
-
-        <div class="food-filter-pills">
-          <button type="button" class="food-filter-btn active" data-filter="all">Todos (<span id="countTotalFoods">35</span>)</button>
-          <button type="button" class="food-filter-btn safe" data-filter="safe">🟢 Pode Comer</button>
-          <button type="button" class="food-filter-btn warn" data-filter="warn">🟡 Atenção / Moderado</button>
-          <button type="button" class="food-filter-btn toxic" data-filter="toxic">🔴 PROIBIDO / Tóxico</button>
-        </div>
-      </div>
-
-      <!-- GRID DE ALIMENTOS -->
-      <div class="food-cards-grid" id="foodCardsGrid">
-        <!-- Renderizado dinamicamente via JS com 35 alimentos -->
       </div>
     </section>
 
@@ -1603,9 +1553,9 @@
   </div>
 
   <!-- Scripts da Aplicação com Cache Buster -->
-  <script src="species_config.js?v=20261205_v1"></script>
-  <script src="analyzer.js?v=20261205_v1"></script>
-  <script src="app.js?v=20261205_v1"></script>
+  <script src="species_config.js?v=20261205_v10"></script>
+  <script src="analyzer.js?v=20261205_v10"></script>
+  <script src="app.js?v=20261205_v10"></script>
   <!-- ==========================================
        PWA INSTALL BANNER (oculto por padrão)
        ========================================== -->

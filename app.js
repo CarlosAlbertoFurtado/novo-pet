@@ -222,13 +222,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnNovaComparacao = document.getElementById("btnNovaComparacao");
   const btnIrParaComparador = document.getElementById("btnIrParaComparador");
 
-  // Elementos do Seletor de Modo (1 Ração vs Comparar 2 vs Dose Diária vs Pode ou Não Pode)
+  // Elementos do Seletor de Modo (1 Ração vs Comparar 2 vs Dose Diária)
   const tabModoAnalise = document.getElementById("tabModoAnalise");
   const tabModoComparar = document.getElementById("tabModoComparar");
   const tabModoCalculadora = document.getElementById("tabModoCalculadora");
-  const tabModoPodeNaoPode = document.getElementById("tabModoPodeNaoPode");
   const calculatorSection = document.getElementById("calculatorSection");
-  const podeNaoPodeSection = document.getElementById("podeNaoPodeSection");
   const stepSingleUpload = document.getElementById("stepSingleUpload");
   const stepCompareUpload = document.getElementById("stepCompareUpload");
   const btnSubmitText = document.getElementById("btnSubmitText");
@@ -360,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // 4. SELETOR DE MODO (1 RAÇÃO VS TIRA-TEIMA VS DOSE VS GUIA)
+  // 4. SELETOR DE MODO (1 RAÇÃO VS TIRA-TEIMA VS DOSE)
   // ==========================================
   function alternarModo(novoModo) {
     currentMode = novoModo;
@@ -368,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (resultCompareSection) resultCompareSection.style.display = "none";
 
     // Reseta estado ativo de todas as abas
-    [tabModoAnalise, tabModoComparar, tabModoCalculadora, tabModoPodeNaoPode].forEach(tab => {
+    [tabModoAnalise, tabModoComparar, tabModoCalculadora].forEach(tab => {
       if (tab) tab.classList.remove("active");
     });
 
@@ -376,19 +374,11 @@ document.addEventListener("DOMContentLoaded", () => {
       tabModoCalculadora?.classList.add("active");
       if (formSection) formSection.style.display = "none";
       if (calculatorSection) calculatorSection.style.display = "block";
-      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
       calculatorSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (currentMode === 'guide') {
-      tabModoPodeNaoPode?.classList.add("active");
-      if (formSection) formSection.style.display = "none";
-      if (calculatorSection) calculatorSection.style.display = "none";
-      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "block";
-      podeNaoPodeSection?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (currentMode === 'compare') {
       tabModoComparar?.classList.add("active");
       if (formSection) formSection.style.display = "block";
       if (calculatorSection) calculatorSection.style.display = "none";
-      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
       stepSingleUpload.style.display = "none";
       stepCompareUpload.style.display = "block";
       if (btnSubmitText) btnSubmitText.textContent = "Comparar Alimentos Agora (Tira-Teima)";
@@ -396,7 +386,6 @@ document.addEventListener("DOMContentLoaded", () => {
       tabModoAnalise?.classList.add("active");
       if (formSection) formSection.style.display = "block";
       if (calculatorSection) calculatorSection.style.display = "none";
-      if (podeNaoPodeSection) podeNaoPodeSection.style.display = "none";
       stepSingleUpload.style.display = "block";
       stepCompareUpload.style.display = "none";
       if (btnSubmitText) btnSubmitText.textContent = "Analisar Alimento Agora";
@@ -406,7 +395,6 @@ document.addEventListener("DOMContentLoaded", () => {
   tabModoAnalise?.addEventListener("click", () => alternarModo('single'));
   tabModoComparar?.addEventListener("click", () => alternarModo('compare'));
   tabModoCalculadora?.addEventListener("click", () => alternarModo('calc'));
-  tabModoPodeNaoPode?.addEventListener("click", () => alternarModo('guide'));
 
   // Botão de convite no fim da análise individual
   btnIrParaComparador?.addEventListener("click", () => {
@@ -2559,23 +2547,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inicialização das novas ferramentas de retenção e restauração
   initRestoreModal();
   initCalculatorTool();
-  initPodeNaoPodeTool();
 
-  // Atalhos dos cards da Landing Page direto para as abas
-  document.querySelectorAll("[data-jump-mode]").forEach((cardBtn) => {
-    cardBtn.addEventListener("click", () => {
-      const targetMode = cardBtn.dataset.jumpMode;
-      if (targetMode) {
-        alternarModo(targetMode);
-        const anchor = document.getElementById("ferramentasApp");
-        anchor?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  });
-
-  // Suporte a deep-link via URL (?modo=single|compare|calc|guide)
+  // Suporte a deep-link via URL (?modo=single|compare|calc)
   const initialModo = new URLSearchParams(window.location.search).get("modo");
-  if (initialModo && ["single", "compare", "calc", "guide"].includes(initialModo)) {
+  if (initialModo && ["single", "compare", "calc"].includes(initialModo)) {
     alternarModo(initialModo);
   }
 
