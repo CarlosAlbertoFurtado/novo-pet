@@ -7,8 +7,16 @@
   <title>Tradutor Pet (Beta) — A letra miúda da ração em bom português</title>
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê ou petisco e entenda na hora o que vai no pote do seu cachorro ou gato. Projeto independente em versão Beta.">
-  <meta name="theme-color" content="#f6f2ea">
-  <link rel="stylesheet" href="landing.css?v=20261205_v6">
+  <meta name="theme-color" content="#f7fbf9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tradutor Pet (Beta) — A letra miúda da ração em bom português">
+  <meta property="og:description" content="Fotografe o rótulo da ração, sachê ou petisco e descubra em segundos o que realmente vai no pote do seu pet.">
+  <meta property="og:image" content="https://novo-pet-beta.vercel.app/hero-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="landing.css?v=20261205_v7">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23146c43%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
 </head>
@@ -16,7 +24,7 @@
 <body class="ed-page ed-intro-lock">
 
   <!-- CARTÃO DE VISITAS / ANIMAÇÃO INICIAL ANTES DE ABRIR A PÁGINA -->
-  <div class="ed-intro-curtain" id="edIntroCurtain" aria-label="Apresentação inicial">
+  <div class="ed-intro-curtain" id="edIntroCurtain" role="dialog" aria-modal="true" aria-label="Apresentação inicial">
     <button type="button" class="ed-intro-skip" id="edIntroSkip">Pular ›</button>
     <div class="ed-intro-stage">
       <div class="ed-intro-badge">
@@ -26,27 +34,9 @@
       <div class="ed-intro-slogan">
         A letra miúda da ração,<br>em <em>bom português.</em>
       </div>
-
-      <div class="ed-intro-mini-scan">
-        <div class="ed-intro-mini-beam"></div>
-        <div class="ed-intro-mini-head">
-          <span id="edIntroScanText">Lendo rótulo do pacote...</span>
-          <span>Raio-X</span>
-        </div>
-        <div class="ed-intro-mini-rows">
-          <div class="ed-intro-mini-row">
-            <span>Carne de frango</span>
-            <span style="color:#6ee7b7;font-weight:700;">✓ Real</span>
-          </div>
-          <div class="ed-intro-mini-row">
-            <span>Corante Caramelo IV</span>
-            <span style="color:#fca5a5;font-weight:700;">Alerta</span>
-          </div>
-          <div class="ed-intro-mini-blur">
-            Veredito completo e opções mais saudáveis no app...
-          </div>
-        </div>
-      </div>
+      <p class="ed-intro-sub">
+        Entenda ingredientes, compare marcas e cuide melhor do pote do seu cachorro ou gato.
+      </p>
 
       <div class="ed-intro-progress">
         <div class="ed-intro-progress-bar"></div>
@@ -146,7 +136,7 @@
           <div class="ed-cute-sticker">Guia independente • Cães &amp; Gatos</div>
           <div class="ed-scan-card is-scanning" id="edScanDemoCard">
             <div class="ed-scan-photo-box">
-              <img src="hero-banner.jpg" alt="Tutor analisando o alimento do pet" class="ed-scan-photo" loading="eager">
+              <img src="hero-banner.jpg" alt="Tutor analisando o alimento do pet" class="ed-scan-photo" width="800" height="500" fetchpriority="high" loading="eager">
               <div class="ed-scan-beam"></div>
               <div class="ed-scan-status-bar">
                 <div class="ed-scan-status-left">
@@ -155,6 +145,12 @@
                 </div>
                 <span id="edScanStepTag">1/2</span>
               </div>
+            </div>
+
+            <div class="ed-sample-tabs" role="group" aria-label="Escolher exemplo de alimento">
+              <button type="button" class="ed-sample-tab active" data-sample="racao">Ração Seca</button>
+              <button type="button" class="ed-sample-tab" data-sample="sache">Sachê</button>
+              <button type="button" class="ed-sample-tab" data-sample="petisco">Petisco</button>
             </div>
 
             <div class="ed-scan-body">
@@ -166,18 +162,18 @@
 
               <div class="ed-scan-result-view">
                 <div class="ed-res-top">
-                  <div class="ed-res-score">6.4 <small>/ 10</small></div>
-                  <span class="ed-res-verdict">Ponto de atenção</span>
+                  <div class="ed-res-score"><span id="edSampleScore">6.4</span> <small>/ 10</small></div>
+                  <span class="ed-res-verdict" id="edSampleVerdict">Ponto de atenção</span>
                 </div>
 
                 <div class="ed-res-items">
                   <div class="ed-res-row">
-                    <span>Carne de frango no 1º item</span>
-                    <span class="ed-res-pill good">✓ Bom</span>
+                    <span id="edSampleItem1Label">Carne de frango no 1º item</span>
+                    <span class="ed-res-pill good" id="edSampleItem1Badge">✓ Bom</span>
                   </div>
                   <div class="ed-res-row">
-                    <span>Corante Caramelo IV</span>
-                    <span class="ed-res-pill bad">✕ Desnecessário</span>
+                    <span id="edSampleItem2Label">Corante Caramelo IV</span>
+                    <span class="ed-res-pill bad" id="edSampleItem2Badge">✕ Desnecessário</span>
                   </div>
                 </div>
 
@@ -210,8 +206,8 @@
         </p>
 
         <div class="ed-toggle-box" role="group" aria-label="Alternar visualização do rótulo">
-          <button type="button" class="ed-toggle-btn" id="btnRawLabel">Como está no pacote</button>
-          <button type="button" class="ed-toggle-btn active" id="btnTranslatedLabel">Traduzido</button>
+          <button type="button" class="ed-toggle-btn" id="btnRawLabel" aria-pressed="false">Como está no pacote</button>
+          <button type="button" class="ed-toggle-btn active" id="btnTranslatedLabel" aria-pressed="true">Traduzido</button>
         </div>
       </div>
 
@@ -339,6 +335,30 @@
     </div>
   </section>
 
+  <!-- FAQ ENXUTO (QUEBRA DE OBJEÇÕES) -->
+  <section class="ed-faq-band">
+    <div class="ed-wrap ed-faq-wrap">
+      <div class="ed-faq-head ed-reveal">
+        <span class="ed-section-label">Dúvidas rápidas</span>
+        <h2>Antes de testar, o que todo tutor pergunta</h2>
+      </div>
+      <div class="ed-faq-list ed-reveal">
+        <details class="ed-faq-item">
+          <summary>Preciso pagar ou cadastrar cartão para testar?</summary>
+          <p>Não. A calculadora de dose diária e o guia de 35 alimentos humanos são 100% gratuitos, e você já consegue testar a leitura de rótulo direto no navegador sem colocar cartão.</p>
+        </details>
+        <details class="ed-faq-item">
+          <summary>Funciona com sachê, patê e petisco ou só ração seca?</summary>
+          <p>Funciona com todos eles — ração seca, sachê úmido, lata, patê e petiscos, tanto para cachorros quanto para gatos.</p>
+        </details>
+        <details class="ed-faq-item">
+          <summary>Preciso baixar algum aplicativo na loja?</summary>
+          <p>Não precisa. Ele abre direto no navegador do seu celular e, se você quiser, pode fixar na tela inicial para usar como aplicativo leve.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- FECHAMENTO -->
   <section class="ed-closing ed-reveal">
     <div class="ed-wrap">
@@ -351,6 +371,12 @@
     </div>
   </section>
 
+  <!-- STICKY CTA DISCRETO NO MOBILE -->
+  <div class="ed-mobile-sticky-cta" id="edMobileStickyCta">
+    <span>Versão Beta • Teste grátis</span>
+    <a href="/#ferramentasApp">Analisar Rótulo →</a>
+  </div>
+
   <!-- RODAPÉ -->
   <footer class="ed-footer">
     <div class="ed-wrap ed-footer-inner">
@@ -361,64 +387,131 @@
 
   <script>
     (function () {
-      // 0. Cortina inicial (Cartão de visitas antes da página abrir)
+      // 0. Cortina inicial (exibe 1x por sessão para não travar quem usa o botão Voltar)
       const curtain = document.getElementById('edIntroCurtain');
       const skipBtn = document.getElementById('edIntroSkip');
-      const introScanText = document.getElementById('edIntroScanText');
       let introClosed = false;
+      const alreadySeen = (() => { try { return sessionStorage.getItem('ed_intro_seen') === '1'; } catch (e) { return false; } })();
 
-      function closeIntroCurtain() {
+      function closeIntroCurtain(immediate = false) {
         if (introClosed) return;
         introClosed = true;
+        try { sessionStorage.setItem('ed_intro_seen', '1'); } catch (e) {}
         document.body.classList.remove('ed-intro-lock');
         if (curtain) {
-          curtain.classList.add('is-leaving');
-          setTimeout(() => { curtain.style.display = 'none'; }, 980);
+          curtain.setAttribute('aria-hidden', 'true');
+          if (immediate) {
+            curtain.style.display = 'none';
+          } else {
+            curtain.classList.add('is-leaving');
+            setTimeout(() => { curtain.style.display = 'none'; }, 880);
+          }
         }
-        setTimeout(runSloganAnimation, 300);
+        setTimeout(runSloganAnimation, immediate ? 60 : 250);
       }
 
-      if (introScanText) {
-        setTimeout(() => { introScanText.textContent = 'Resultado pronto • Nota 6.4/10'; }, 2200);
+      if (alreadySeen) {
+        closeIntroCurtain(true);
+      } else {
+        skipBtn?.addEventListener('click', () => closeIntroCurtain(false));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !introClosed) closeIntroCurtain(false);
+        });
+        setTimeout(() => closeIntroCurtain(false), 2650);
       }
-
-      skipBtn?.addEventListener('click', closeIntroCurtain);
-      setTimeout(closeIntroCurtain, 4700);
 
       // 1. Animação do slogan logo após a cortina abrir
       const heroTitle = document.getElementById('edHeroTitle');
       const words = heroTitle ? heroTitle.querySelectorAll('.ed-word') : [];
       function runSloganAnimation() {
         words.forEach((w, i) => {
-          setTimeout(() => w.classList.add('is-in'), 120 + i * 145);
+          setTimeout(() => w.classList.add('is-in'), 100 + i * 125);
         });
         setTimeout(() => {
           heroTitle?.classList.add('is-animated');
-        }, 120 + words.length * 145 + 140);
+        }, 100 + words.length * 125 + 120);
       }
 
-      // 2. Simulação animada do sistema lendo o rótulo -> resultado com parte borrada
+      // 2. Simulação animada e interativa (Ração Seca / Sachê / Petisco)
       const scanCard = document.getElementById('edScanDemoCard');
       const scanStatus = document.getElementById('edScanStatusLabel');
       const scanTag = document.getElementById('edScanStepTag');
-      function cycleScanDemo() {
+      const sampleTabs = document.querySelectorAll('.ed-sample-tab');
+      const samples = {
+        racao: {
+          score: '6.4',
+          verdict: 'Ponto de atenção',
+          i1: 'Carne de frango no 1º item', b1: '✓ Bom',
+          i2: 'Corante Caramelo IV', b2: '✕ Desnecessário'
+        },
+        sache: {
+          score: '8.7',
+          verdict: 'Boa hidratação',
+          i1: '82% de umidade natural', b1: '✓ Protege rins',
+          i2: 'Sem BHA/BHT nem corante', b2: '✓ Limpo'
+        },
+        petisco: {
+          score: '4.9',
+          verdict: 'Uso eventual',
+          i1: 'Propilenoglicol e corante', b1: '✕ Evitar uso diário',
+          i2: 'Sódio elevado na fórmula', b2: '✕ Moderação'
+        }
+      };
+      let activeSampleKey = 'racao';
+      let scanTimer = null;
+
+      function applySampleData(key) {
+        const d = samples[key] || samples.racao;
+        const elScore = document.getElementById('edSampleScore');
+        const elVerdict = document.getElementById('edSampleVerdict');
+        const elI1 = document.getElementById('edSampleItem1Label');
+        const elB1 = document.getElementById('edSampleItem1Badge');
+        const elI2 = document.getElementById('edSampleItem2Label');
+        const elB2 = document.getElementById('edSampleItem2Badge');
+        if (elScore) elScore.textContent = d.score;
+        if (elVerdict) elVerdict.textContent = d.verdict;
+        if (elI1) elI1.textContent = d.i1;
+        if (elB1) elB1.textContent = d.b1;
+        if (elI2) elI2.textContent = d.i2;
+        if (elB2) {
+          elB2.textContent = d.b2;
+          elB2.className = 'ed-res-pill ' + (key === 'sache' ? 'good' : 'bad');
+        }
+        if (elB1) {
+          elB1.className = 'ed-res-pill ' + (key === 'petisco' ? 'bad' : 'good');
+        }
+      }
+
+      function cycleScanDemo(sampleKey) {
         if (!scanCard) return;
+        if (scanTimer) clearTimeout(scanTimer);
+        if (sampleKey) activeSampleKey = sampleKey;
+        applySampleData(activeSampleKey);
         scanCard.classList.add('is-scanning');
         scanCard.classList.remove('is-result');
         if (scanStatus) scanStatus.textContent = 'Lendo ingredientes do rótulo...';
         if (scanTag) scanTag.textContent = '1/2';
 
-        setTimeout(() => {
+        scanTimer = setTimeout(() => {
           scanCard.classList.remove('is-scanning');
           scanCard.classList.add('is-result');
           if (scanStatus) scanStatus.textContent = 'Leitura pronta! Veja o resumo:';
           if (scanTag) scanTag.textContent = '✓';
-        }, 2100);
+        }, 1650);
       }
+
+      sampleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          sampleTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          cycleScanDemo(tab.dataset.sample);
+        });
+      });
+
       setTimeout(() => {
-        cycleScanDemo();
-        setInterval(cycleScanDemo, 6800);
-      }, 300);
+        cycleScanDemo('racao');
+        setInterval(() => cycleScanDemo(), 7800);
+      }, 250);
 
       // 3. Toggle interativo do rótulo (Cru vs Traduzido)
       const sheet = document.getElementById('demoLabelSheet');
@@ -431,9 +524,23 @@
         sheet.classList.toggle('is-translated', translated);
         btnTr?.classList.toggle('active', translated);
         btnRaw?.classList.toggle('active', !translated);
+        btnTr?.setAttribute('aria-pressed', translated ? 'true' : 'false');
+        btnRaw?.setAttribute('aria-pressed', translated ? 'false' : 'true');
         if (stateText) {
           stateText.textContent = translated ? 'Leitura destacada' : 'Texto original do saco';
         }
+      }
+
+      // Sticky CTA no mobile após passar do Hero
+      const stickyCta = document.getElementById('edMobileStickyCta');
+      const heroEl = document.querySelector('.ed-hero');
+      if (stickyCta && heroEl && 'IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            stickyCta.classList.toggle('is-visible', !entry.isIntersecting);
+          });
+        }, { threshold: 0.1 });
+        heroObs.observe(heroEl);
       }
 
       btnRaw?.addEventListener('click', () => setLabelMode(false));
