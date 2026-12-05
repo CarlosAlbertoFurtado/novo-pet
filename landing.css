@@ -5,19 +5,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
-  --paper: #f6f2ea;
-  --paper-alt: #ede7db;
-  --card: #fffdf9;
-  --ink: #16211b;
-  --ink-soft: #4a544e;
-  --ink-faint: #7b827c;
-  --line: #d8d0c1;
-  --leaf: #146c43;
-  --leaf-soft: #dff2e7;
-  --ochre: #b45309;
-  --ochre-soft: #fef0d6;
-  --rust: #b91c1c;
-  --rust-soft: #fee4e2;
+  --paper: #f7fbf9;
+  --paper-alt: #eaf5ef;
+  --card: #ffffff;
+  --ink: #0f2419;
+  --ink-soft: #3d5247;
+  --ink-faint: #6c7f75;
+  --line: #d4e4db;
+  --leaf: #059669;
+  --leaf-soft: #d1fae5;
+  --ochre: #d97706;
+  --ochre-soft: #fef3c7;
+  --rust: #dc2626;
+  --rust-soft: #fee2e2;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-mono: 'Space Grotesk', monospace;
@@ -57,8 +57,11 @@ body.ed-intro-lock {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: var(--ink);
-  color: var(--paper);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+    linear-gradient(145deg, #071912 0%, #0d2b1f 55%, #081e15 100%);
+  color: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -221,9 +224,9 @@ body.ed-intro-lock {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(246, 242, 234, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(247, 251, 249, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -313,14 +316,48 @@ body.ed-intro-lock {
   box-shadow: 3px 3px 0 var(--ink);
 }
 
-/* ── HERO EDITORIAL ── */
+/* ── HERO EDITORIAL VIVO & LUMINOSO ── */
 .ed-hero {
   position: relative;
   padding: 46px 0 58px;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-  background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%2316211b' fill-opacity='0.035'%3E%3Ccircle cx='28' cy='32' r='4.2'/%3E%3Ccircle cx='22' cy='25' r='2'/%3E%3Ccircle cx='34' cy='25' r='2'/%3E%3Ccircle cx='25.5' cy='21.5' r='1.7'/%3E%3Ccircle cx='30.5' cy='21.5' r='1.7'/%3E%3Ccircle cx='76' cy='78' r='3.6'/%3E%3Ccircle cx='71' cy='72' r='1.7'/%3E%3Ccircle cx='81' cy='72' r='1.7'/%3E%3Ccircle cx='74' cy='69' r='1.5'/%3E%3Ccircle cx='78' cy='69' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background:
+    radial-gradient(ellipse 65% 55% at 12% 18%, rgba(16, 185, 129, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 88% 22%, rgba(245, 158, 11, 0.17) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 65% 88%, rgba(52, 211, 153, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #f5fcf8 0%, #ffffff 65%, #f2fbf6 100%);
+}
+
+.ed-hero::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.13), transparent 36%),
+    radial-gradient(circle at 75% 60%, rgba(251, 191, 36, 0.14), transparent 34%);
+  animation: edAuraDrift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ed-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(5, 150, 105, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes edAuraDrift {
+  0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
 }
 
 .ed-hero .ed-wrap {
@@ -532,10 +569,12 @@ body.ed-intro-lock {
 }
 
 .ed-btn-primary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--leaf);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
   color: #ffffff;
   font-weight: 700;
   font-size: 1rem;
@@ -545,6 +584,23 @@ body.ed-intro-lock {
   border: 1.5px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.ed-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  animation: edBtnSheen 4.2s ease-in-out infinite;
+}
+
+@keyframes edBtnSheen {
+  0%, 65% { left: -120%; }
+  100% { left: 160%; }
 }
 
 .ed-btn-primary:hover {
@@ -1109,10 +1165,13 @@ body.ed-intro-lock {
   border-color: var(--ink);
 }
 
-/* ── CADERNO DA VERSÃO BETA (AUTORAL) ── */
+/* ── CADERNO DA VERSÃO BETA (VIVO & OPORTUNIDADE) ── */
 .ed-beta-band {
   padding: 72px 0;
-  background: var(--paper-alt);
+  background:
+    radial-gradient(ellipse 60% 60% at 85% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 65%),
+    var(--paper-alt);
   border-bottom: 1px solid var(--line);
 }
 
