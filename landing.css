@@ -67,7 +67,7 @@ body.ed-intro-lock {
   justify-content: center;
   padding: 20px;
   min-height: 100dvh;
-  transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
 }
 
 .ed-intro-curtain.is-leaving {
@@ -151,7 +151,7 @@ body.ed-intro-lock {
   height: 2px;
   background: linear-gradient(90deg, transparent, #34d399, #fde68a, #34d399, transparent);
   box-shadow: 0 0 12px 2px rgba(52, 211, 153, 0.6);
-  animation: edBeamMove 1.2s ease-in-out infinite;
+  animation: edBeamMove 1.8s ease-in-out infinite;
 }
 
 .ed-intro-mini-head {
@@ -205,7 +205,7 @@ body.ed-intro-lock {
   height: 100%;
   width: 0%;
   background: #34d399;
-  animation: edIntroBar 2.7s linear forwards;
+  animation: edIntroBar 4.6s linear forwards;
 }
 
 @keyframes edIntroBar {

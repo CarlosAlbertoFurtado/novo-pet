@@ -8,7 +8,7 @@
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê ou petisco e entenda na hora o que vai no pote do seu cachorro ou gato. Projeto independente em versão Beta.">
   <meta name="theme-color" content="#f6f2ea">
-  <link rel="stylesheet" href="landing.css?v=20261205_v4">
+  <link rel="stylesheet" href="landing.css?v=20261205_v5">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23146c43%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
 </head>
@@ -373,28 +373,28 @@
         document.body.classList.remove('ed-intro-lock');
         if (curtain) {
           curtain.classList.add('is-leaving');
-          setTimeout(() => { curtain.style.display = 'none'; }, 750);
+          setTimeout(() => { curtain.style.display = 'none'; }, 980);
         }
-        setTimeout(runSloganAnimation, 220);
+        setTimeout(runSloganAnimation, 300);
       }
 
       if (introScanText) {
-        setTimeout(() => { introScanText.textContent = 'Resultado pronto • Nota 6.4/10'; }, 1350);
+        setTimeout(() => { introScanText.textContent = 'Resultado pronto • Nota 6.4/10'; }, 2200);
       }
 
       skipBtn?.addEventListener('click', closeIntroCurtain);
-      setTimeout(closeIntroCurtain, 2750);
+      setTimeout(closeIntroCurtain, 4700);
 
       // 1. Animação do slogan logo após a cortina abrir
       const heroTitle = document.getElementById('edHeroTitle');
       const words = heroTitle ? heroTitle.querySelectorAll('.ed-word') : [];
       function runSloganAnimation() {
         words.forEach((w, i) => {
-          setTimeout(() => w.classList.add('is-in'), 90 + i * 95);
+          setTimeout(() => w.classList.add('is-in'), 120 + i * 145);
         });
         setTimeout(() => {
           heroTitle?.classList.add('is-animated');
-        }, 90 + words.length * 95 + 100);
+        }, 120 + words.length * 145 + 140);
       }
 
       // 2. Simulação animada do sistema lendo o rótulo -> resultado com parte borrada
