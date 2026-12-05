@@ -205,7 +205,7 @@ body.ed-intro-lock {
   height: 100%;
   width: 0%;
   background: #34d399;
-  animation: edIntroBar 2.6s linear forwards;
+  animation: edIntroBar 4.3s linear forwards;
 }
 
 .ed-intro-sub {
@@ -1086,17 +1086,19 @@ body.ed-intro-lock {
 .ed-note-line {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 0.84rem;
+  gap: 12px;
+  font-size: 0.85rem;
   color: var(--ink-soft);
 }
 
 .ed-note-pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 4px;
+  min-width: 78px;
+  text-align: center;
   flex-shrink: 0;
 }
 
@@ -1139,9 +1141,9 @@ body.ed-intro-lock {
 
 .ed-index-row {
   display: grid;
-  grid-template-columns: 72px 1.1fr 1.3fr auto;
+  grid-template-columns: 56px 250px 1fr auto;
   gap: 24px;
-  align-items: center;
+  align-items: start;
   padding: 26px 14px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
@@ -1285,7 +1287,7 @@ body.ed-intro-lock {
 
 .ed-notebook li {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
   font-size: 0.9rem;
   color: var(--ink-soft);
@@ -1297,12 +1299,14 @@ body.ed-intro-lock {
 
 .ed-check-box {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--ochre);
   background: var(--ochre-soft);
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 4px;
+  min-width: 76px;
+  text-align: center;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -1351,13 +1355,13 @@ body.ed-intro-lock {
 }
 
 .ed-faq-wrap {
-  max-width: 780px;
+  max-width: 1140px;
   margin: 0 auto;
 }
 
 .ed-faq-head {
-  text-align: center;
-  margin-bottom: 28px;
+  text-align: left;
+  margin-bottom: 24px;
 }
 
 .ed-faq-head h2 {
