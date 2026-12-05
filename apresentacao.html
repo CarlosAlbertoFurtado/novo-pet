@@ -19,7 +19,10 @@
   <div class="ed-intro-curtain" id="edIntroCurtain" aria-label="Apresentação inicial">
     <button type="button" class="ed-intro-skip" id="edIntroSkip">Pular ›</button>
     <div class="ed-intro-stage">
-      <div class="ed-intro-badge">🐾 Tradutor Pet • Versão Beta</div>
+      <div class="ed-intro-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="4"/><circle cx="6.5" cy="9.5" r="2.5"/><circle cx="17.5" cy="9.5" r="2.5"/><circle cx="9" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/></svg>
+        <span>Tradutor Pet • Versão Beta</span>
+      </div>
       <div class="ed-intro-slogan">
         A letra miúda da ração,<br>em <em>bom português.</em>
       </div>
@@ -37,10 +40,10 @@
           </div>
           <div class="ed-intro-mini-row">
             <span>Corante Caramelo IV</span>
-            <span style="color:#fca5a5;font-weight:700;">⚠ Alerta</span>
+            <span style="color:#fca5a5;font-weight:700;">Alerta</span>
           </div>
           <div class="ed-intro-mini-blur">
-            🔒 Veredito completo e opções mais saudáveis no app...
+            Veredito completo e opções mais saudáveis no app...
           </div>
         </div>
       </div>
@@ -112,7 +115,8 @@
           </h1>
 
           <div class="ed-cycling-line" id="edCyclingLine">
-            🐾 Rações secas sem mistério
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="edCyclingText">Rações secas sem mistério</span>
           </div>
 
           <p class="ed-emotional-hook">
@@ -139,7 +143,7 @@
         </div>
 
         <div class="ed-photo-wrap">
-          <div class="ed-cute-sticker">Feito pra quem ama bicho 🐾</div>
+          <div class="ed-cute-sticker">Guia independente • Cães &amp; Gatos</div>
           <div class="ed-scan-card is-scanning" id="edScanDemoCard">
             <div class="ed-scan-photo-box">
               <img src="hero-banner.jpg" alt="Tutor analisando o alimento do pet" class="ed-scan-photo" loading="eager">
@@ -163,7 +167,7 @@
               <div class="ed-scan-result-view">
                 <div class="ed-res-top">
                   <div class="ed-res-score">6.4 <small>/ 10</small></div>
-                  <span class="ed-res-verdict">⚠ Tem ponto de atenção</span>
+                  <span class="ed-res-verdict">Ponto de atenção</span>
                 </div>
 
                 <div class="ed-res-items">
@@ -182,7 +186,9 @@
                     Custo-benefício real por kg, risco renal a longo prazo e 2 opções mais saudáveis pelo mesmo valor...
                   </div>
                   <div class="ed-blur-cta-chip">
-                    <span>🔒 Ver laudo completo no app</span>
+                    <span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px;margin-right:5px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Ver laudo completo no app
+                    </span>
                   </div>
                 </div>
               </div>
@@ -435,19 +441,20 @@
 
       // Frases rotativas logo abaixo do slogan
       const cycleEl = document.getElementById('edCyclingLine');
-      if (cycleEl) {
+      const cycleText = document.getElementById('edCyclingText');
+      if (cycleEl && cycleText) {
         const phrases = [
-          '🐕 Rações secas sem mistério',
-          '🐈 Sachês e latas na medida certa',
-          '🦴 Petiscos sem corante escondido',
-          '🍎 35 alimentos humanos no guia rápido'
+          'Rações secas sem mistério',
+          'Sachês e latas na medida certa',
+          'Petiscos sem corante escondido',
+          '35 alimentos humanos no guia rápido'
         ];
         let idx = 0;
         setInterval(() => {
           cycleEl.classList.add('is-switching');
           setTimeout(() => {
             idx = (idx + 1) % phrases.length;
-            cycleEl.textContent = phrases[idx];
+            cycleText.textContent = phrases[idx];
             cycleEl.classList.remove('is-switching');
           }, 260);
         }, 2800);
