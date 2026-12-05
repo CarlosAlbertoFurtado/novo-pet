@@ -8,7 +8,7 @@
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê ou petisco e entenda na hora o que vai no pote do seu cachorro ou gato. Projeto independente em versão Beta.">
   <meta name="theme-color" content="#f6f2ea">
-  <link rel="stylesheet" href="landing.css?v=20261204_v6">
+  <link rel="stylesheet" href="landing.css?v=20261205_v2">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23146c43%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
 </head>
@@ -54,15 +54,15 @@
 
       <div class="ed-hero-grid">
         <div>
-          <h1 class="ed-hero-title">
-            <span class="ed-word" style="animation-delay:0.15s">A</span>
-            <span class="ed-word" style="animation-delay:0.23s">letra</span>
-            <span class="ed-word" style="animation-delay:0.31s">miúda</span>
-            <span class="ed-word" style="animation-delay:0.39s">da</span>
-            <span class="ed-word" style="animation-delay:0.47s">ração,</span><br>
-            <span class="ed-word" style="animation-delay:0.58s">finalmente</span>
-            <span class="ed-word" style="animation-delay:0.68s">em</span>
-            <span class="ed-word" style="animation-delay:0.78s">
+          <h1 class="ed-hero-title" id="edHeroTitle">
+            <span class="ed-word">A</span>
+            <span class="ed-word">letra</span>
+            <span class="ed-word">miúda</span>
+            <span class="ed-word">da</span>
+            <span class="ed-word">ração,</span><br>
+            <span class="ed-word">finalmente</span>
+            <span class="ed-word">em</span>
+            <span class="ed-word">
               <em>
                 bom português.
                 <svg class="ed-slogan-underline" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true">
@@ -70,7 +70,7 @@
                 </svg>
               </em>
               <span class="ed-slogan-paw-pop" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14.5" r="4"/><circle cx="7" cy="9.5" r="2.2"/><circle cx="17" cy="9.5" r="2.2"/><circle cx="9.5" cy="5.8" r="1.8"/><circle cx="14.5" cy="5.8" r="1.8"/></svg>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14.5" r="4"/><circle cx="7" cy="9.5" r="2.2"/><circle cx="17" cy="9.5" r="2.2"/><circle cx="9.5" cy="5.8" r="1.8"/><circle cx="14.5" cy="5.8" r="1.8"/></svg>
               </span>
             </span>
           </h1>
@@ -104,11 +104,52 @@
 
         <div class="ed-photo-wrap">
           <div class="ed-cute-sticker">Feito pra quem ama bicho 🐾</div>
-          <div class="ed-photo-card">
-            <img src="hero-banner.jpg" alt="Tutor cuidando da alimentação do pet" class="ed-photo-img" loading="eager">
-            <div class="ed-photo-foot">
-              <span>Ração seca, sachê, lata &amp; petisco</span>
-              <span>Cães &amp; Gatos</span>
+          <div class="ed-scan-card is-scanning" id="edScanDemoCard">
+            <div class="ed-scan-photo-box">
+              <img src="hero-banner.jpg" alt="Tutor analisando o alimento do pet" class="ed-scan-photo" loading="eager">
+              <div class="ed-scan-beam"></div>
+              <div class="ed-scan-status-bar">
+                <div class="ed-scan-status-left">
+                  <span class="ed-scan-spinner"></span>
+                  <span id="edScanStatusLabel">Lendo ingredientes do rótulo...</span>
+                </div>
+                <span id="edScanStepTag">1/2</span>
+              </div>
+            </div>
+
+            <div class="ed-scan-body">
+              <div class="ed-scan-loading-view">
+                <div class="ed-skel-line w-80"></div>
+                <div class="ed-skel-line w-60"></div>
+                <div class="ed-skel-line w-90"></div>
+              </div>
+
+              <div class="ed-scan-result-view">
+                <div class="ed-res-top">
+                  <div class="ed-res-score">6.4 <small>/ 10</small></div>
+                  <span class="ed-res-verdict">⚠ Tem ponto de atenção</span>
+                </div>
+
+                <div class="ed-res-items">
+                  <div class="ed-res-row">
+                    <span>Carne de frango no 1º item</span>
+                    <span class="ed-res-pill good">✓ Bom</span>
+                  </div>
+                  <div class="ed-res-row">
+                    <span>Corante Caramelo IV</span>
+                    <span class="ed-res-pill bad">✕ Desnecessário</span>
+                  </div>
+                </div>
+
+                <div class="ed-blurred-tease">
+                  <div class="ed-blurred-lines">
+                    Custo-benefício real por kg, risco renal a longo prazo e 2 opções mais saudáveis pelo mesmo valor...
+                  </div>
+                  <div class="ed-blur-cta-chip">
+                    <span>🔒 Ver laudo completo no app</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -278,7 +319,47 @@
 
   <script>
     (function () {
-      // Toggle interativo do rótulo (Cru vs Traduzido)
+      // 1. Animação inicial garantida no slogan (dispara após pintura + fontes)
+      const heroTitle = document.getElementById('edHeroTitle');
+      const words = heroTitle ? heroTitle.querySelectorAll('.ed-word') : [];
+      function runSloganAnimation() {
+        words.forEach((w, i) => {
+          setTimeout(() => w.classList.add('is-in'), 140 + i * 110);
+        });
+        setTimeout(() => {
+          heroTitle?.classList.add('is-animated');
+        }, 140 + words.length * 110 + 120);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => setTimeout(runSloganAnimation, 120));
+      } else {
+        window.addEventListener('load', () => setTimeout(runSloganAnimation, 150));
+      }
+
+      // 2. Simulação animada do sistema lendo o rótulo -> resultado com parte borrada
+      const scanCard = document.getElementById('edScanDemoCard');
+      const scanStatus = document.getElementById('edScanStatusLabel');
+      const scanTag = document.getElementById('edScanStepTag');
+      function cycleScanDemo() {
+        if (!scanCard) return;
+        scanCard.classList.add('is-scanning');
+        scanCard.classList.remove('is-result');
+        if (scanStatus) scanStatus.textContent = 'Lendo ingredientes do rótulo...';
+        if (scanTag) scanTag.textContent = '1/2';
+
+        setTimeout(() => {
+          scanCard.classList.remove('is-scanning');
+          scanCard.classList.add('is-result');
+          if (scanStatus) scanStatus.textContent = 'Leitura pronta! Veja o resumo:';
+          if (scanTag) scanTag.textContent = '✓';
+        }, 2100);
+      }
+      setTimeout(() => {
+        cycleScanDemo();
+        setInterval(cycleScanDemo, 6800);
+      }, 300);
+
+      // 3. Toggle interativo do rótulo (Cru vs Traduzido)
       const sheet = document.getElementById('demoLabelSheet');
       const btnRaw = document.getElementById('btnRawLabel');
       const btnTr = document.getElementById('btnTranslatedLabel');
