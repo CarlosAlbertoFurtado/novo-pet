@@ -8,12 +8,48 @@
   <meta name="description"
     content="Tire foto do rótulo da ração, sachê ou petisco e entenda na hora o que vai no pote do seu cachorro ou gato. Projeto independente em versão Beta.">
   <meta name="theme-color" content="#f6f2ea">
-  <link rel="stylesheet" href="landing.css?v=20261205_v2">
+  <link rel="stylesheet" href="landing.css?v=20261205_v3">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23146c43%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2214%22 r=%224%22/><circle cx=%226.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%2217.5%22 cy=%229.5%22 r=%222.5%22/><circle cx=%229%22 cy=%225.5%22 r=%222%22/><circle cx=%2215%22 cy=%225.5%22 r=%222%22/></svg>">
 </head>
 
-<body class="ed-page">
+<body class="ed-page ed-intro-lock">
+
+  <!-- CARTÃO DE VISITAS / ANIMAÇÃO INICIAL ANTES DE ABRIR A PÁGINA -->
+  <div class="ed-intro-curtain" id="edIntroCurtain" aria-label="Apresentação inicial">
+    <button type="button" class="ed-intro-skip" id="edIntroSkip">Pular ›</button>
+    <div class="ed-intro-stage">
+      <div class="ed-intro-badge">🐾 Tradutor Pet • Versão Beta</div>
+      <div class="ed-intro-slogan">
+        A letra miúda da ração,<br>em <em>bom português.</em>
+      </div>
+
+      <div class="ed-intro-mini-scan">
+        <div class="ed-intro-mini-beam"></div>
+        <div class="ed-intro-mini-head">
+          <span id="edIntroScanText">Lendo rótulo do pacote...</span>
+          <span>Raio-X</span>
+        </div>
+        <div class="ed-intro-mini-rows">
+          <div class="ed-intro-mini-row">
+            <span>Carne de frango</span>
+            <span style="color:#6ee7b7;font-weight:700;">✓ Real</span>
+          </div>
+          <div class="ed-intro-mini-row">
+            <span>Corante Caramelo IV</span>
+            <span style="color:#fca5a5;font-weight:700;">⚠ Alerta</span>
+          </div>
+          <div class="ed-intro-mini-blur">
+            🔒 Veredito completo e opções mais saudáveis no app...
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-intro-progress">
+        <div class="ed-intro-progress-bar"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- TOPO -->
   <header class="ed-header">
@@ -319,21 +355,40 @@
 
   <script>
     (function () {
-      // 1. Animação inicial garantida no slogan (dispara após pintura + fontes)
+      // 0. Cortina inicial (Cartão de visitas antes da página abrir)
+      const curtain = document.getElementById('edIntroCurtain');
+      const skipBtn = document.getElementById('edIntroSkip');
+      const introScanText = document.getElementById('edIntroScanText');
+      let introClosed = false;
+
+      function closeIntroCurtain() {
+        if (introClosed) return;
+        introClosed = true;
+        document.body.classList.remove('ed-intro-lock');
+        if (curtain) {
+          curtain.classList.add('is-leaving');
+          setTimeout(() => { curtain.style.display = 'none'; }, 750);
+        }
+        setTimeout(runSloganAnimation, 220);
+      }
+
+      if (introScanText) {
+        setTimeout(() => { introScanText.textContent = 'Resultado pronto • Nota 6.4/10'; }, 1350);
+      }
+
+      skipBtn?.addEventListener('click', closeIntroCurtain);
+      setTimeout(closeIntroCurtain, 2750);
+
+      // 1. Animação do slogan logo após a cortina abrir
       const heroTitle = document.getElementById('edHeroTitle');
       const words = heroTitle ? heroTitle.querySelectorAll('.ed-word') : [];
       function runSloganAnimation() {
         words.forEach((w, i) => {
-          setTimeout(() => w.classList.add('is-in'), 140 + i * 110);
+          setTimeout(() => w.classList.add('is-in'), 90 + i * 95);
         });
         setTimeout(() => {
           heroTitle?.classList.add('is-animated');
-        }, 140 + words.length * 110 + 120);
-      }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => setTimeout(runSloganAnimation, 120));
-      } else {
-        window.addEventListener('load', () => setTimeout(runSloganAnimation, 150));
+        }, 90 + words.length * 95 + 100);
       }
 
       // 2. Simulação animada do sistema lendo o rótulo -> resultado com parte borrada
